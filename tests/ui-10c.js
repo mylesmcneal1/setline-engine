@@ -99,9 +99,9 @@ async function check10c() {
       ok(N[3].tk === Math.round(2.25 * PPQ), "…one more than a tick off is snapped to the 16th (8b): " + N[3].tk); } }
 
   // ================================================================ versions: merge, play, unmerge
-  { const ver = SL10c.variantOf("GARDEN (EXTENDED INTRO)", ["GARDEN", "GARDENS"]); ok(ver && ver.main === "GARDEN" && ver.name === "Extended intro", "GARDEN (EXTENDED INTRO) is a version of GARDEN, named “Extended intro”: " + JSON.stringify(ver));
-    const v2 = SL10c.variantOf("PROXIMA II (EXTENDED INTRO)", ["PROXIMA", "PROXIMA II"]); ok(v2 && v2.main === "PROXIMA II", "the longest name wins (PROXIMA II, not PROXIMA)");
-    ok(!SL10c.variantOf("GARDEN PARTY", ["GARDEN"]), "GARDEN PARTY isn't a version of GARDEN");
+  { const ver = SL10c.variantOf("MEADOW (EXTENDED INTRO)", ["MEADOW", "MEADOWS"]); ok(ver && ver.main === "MEADOW" && ver.name === "Extended intro", "MEADOW (EXTENDED INTRO) is a version of MEADOW, named “Extended intro”: " + JSON.stringify(ver));
+    const v2 = SL10c.variantOf("NORTHWIND II (EXTENDED INTRO)", ["NORTHWIND", "NORTHWIND II"]); ok(v2 && v2.main === "NORTHWIND II", "the longest name wins (NORTHWIND II, not NORTHWIND)");
+    ok(!SL10c.variantOf("MEADOW PARTY", ["MEADOW"]), "MEADOW PARTY isn't a version of MEADOW");
     ok(["ALT", "ACOUSTIC", "RADIO EDIT", "LIVE", "V2", "(2)", "SHORT"].every((w) => SL10c.variantOf("SONG " + w, ["SONG"])), "the variant words: ALT, ACOUSTIC, RADIO EDIT, LIVE, V2, (2), SHORT"); }
   { // two songs: "Satellites" and "Satellites (Extended intro)" (a copy with another tempo and one track less)
     const a = S("sat"); dupSong(a.id); const b = songs[songs.length - 1]; b.name = "Satellites (Extended intro)"; b.tmap[0].bpm = 133; b.tracks = b.tracks.filter((t) => t !== "Guitars"); buildBars(b); refresh();

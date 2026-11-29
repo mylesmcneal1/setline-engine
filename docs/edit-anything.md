@@ -73,7 +73,7 @@ until it's done) and its keys and clicks don't reach the page's shortcuts or dra
   where the next starts (two on the same bar: the later one goes). A cue in the second half of its bar (a pickup, "Verse"
   said a beat or two early) starts its section on the next bar line.
 - **Repair once:** when the library opens, songs (and own-timeline versions) with overlapping sections are
-  straightened in one undo step ("Straightened 3 sections in GARDEN · Undo"). Each song is looked at once per computer,
+  straightened in one undo step ("Straightened 3 sections in MEADOW · Undo"). Each song is looked at once per computer,
   so an Undo stays undone.
 - **Suggested sections:** dashed, in their section colours, "Suggested" on the first; the buttons are in a slim bar
   above the row ("9 sections suggested from your cues · Use them · Edit… · Dismiss"). Dismiss hides it for that song;
@@ -88,7 +88,7 @@ pixels. Velocity is a bar per note zoomed in, else the average per pixel column 
 ## The rest
 - Count-ins on the Cues lane: when "One Two Three Four" would overlap they're one "1-2-3-4" label; labels never run
   into the next one.
-- Track names: a leading "GARDEN / " or "GARDEN - " is dropped on import and once for existing songs (with Undo); the
+- Track names: a leading "MEADOW / " or "MEADOW - " is dropped on import and once for existing songs (with Undo); the
   full name is in the track's tooltip.
 - Waveforms are scaled to fit their lane per clip (display only), with "×N" when boosted more than 4×.
 - The output picker stays "Out 1" when the header is narrow (the name gives way first; the full output in its tooltip).

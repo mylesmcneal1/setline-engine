@@ -95,8 +95,8 @@ song panel:
 - The bars before the first section cue become an Intro.
 
 **Name tracks after their audio file** is off by default. When it's on, an audio track takes its file's name instead
-of Live's track name, without the extension or a number in front. For example, "33-hof sb SNARE BOMB" playing
-`hof BACK TRACK.wav` becomes "hof BACK TRACK".
+of Live's track name, without the extension or a number in front. For example, "33-eod sb SNARE BOMB" playing
+`eod BACK TRACK.wav` becomes "eod BACK TRACK".
 
 **Not imported** (listed in the preview): devices, plug-ins, return and master effects, automation other than tempo,
 meter and clip CCs, Session View clips, video. set.Line is playback only.
@@ -120,9 +120,9 @@ starts with the new ones. The summary says which songs this applied to.
 | Guess | When | Reason shown |
 |---|---|---|
 | **Ignore** | a name used 3 or more times across the set (e.g. `TERM`); it still ends the song before it | "TERM" repeats 6× across the set |
-| **Ignore** | an unnamed locator (it still ends the song before it, as before) | marks the end of SENECA |
-| **Break** | a name with GTR, GUITAR, CHANGE, SWAP (Gear change), TUNE, TUNING (Tuning), TALK (Talk), BREAK, INTERMISSION (Intermission), with no audio under it | after MERCY, no audio under it |
-| **Marker** | inside a song's audio (a clip runs through it, none starts there, no section starts there) | inside DEATH AVENUE → kept as a marker |
+| **Ignore** | an unnamed locator (it still ends the song before it, as before) | marks the end of MARLOW |
+| **Break** | a name with GTR, GUITAR, CHANGE, SWAP (Gear change), TUNE, TUNING (Tuning), TALK (Talk), BREAK, INTERMISSION (Intermission), with no audio under it | after EMBER, no audio under it |
+| **Marker** | inside a song's audio (a clip runs through it, none starts there, no section starts there) | inside PAPER AVENUE → kept as a marker |
 | **Song** | otherwise, a locator that starts a block of audio (or a name on its own) | starts a block of audio |
 | **Section** | `> Name` locators and the Sections track's clips | SECTION clip |
 

@@ -183,7 +183,7 @@ async function check15() {
   glass = S(glass.id) || glass; // (undo rebuilds the songs: read it fresh)
   // ================================================================ §8 the import review
   { const data = { project: "Test15", mode: "auto", songs: [], locators: [
-      { key: "a", bar: 1, name: "LINE CHECK", choice: "song", guess: "song", reason: "starts a block of audio" }, { key: "b", bar: 9, name: "GTR CHANGE", choice: "break", label: "Gear change", guess: "break", reason: "a gear change" },
+      { key: "a", bar: 1, name: "LAST LIGHT", choice: "song", guess: "song", reason: "starts a block of audio" }, { key: "b", bar: 9, name: "GTR CHANGE", choice: "break", label: "Gear change", guess: "break", reason: "a gear change" },
       { key: "c", bar: 17, name: "SONG TWO", choice: "song", guess: "song", reason: "starts a block" }, { key: "d", bar: 25, name: "Verse", choice: "section", guess: "section", reason: "a section name", clip: true } ] };
     let diff = null; ableWizard(data, { mode: "auto", resort: async (d) => { diff = d; return null; } }); await wait(150);
     const row = (k) => document.querySelector(`#ableWiz tr[data-row="${k}"]`);
@@ -214,7 +214,7 @@ async function check15() {
     ok(ws.length === sc.land.length, "every widget is on the canvas: " + ws.length);
     const blank = ws.filter((w) => { const i = w.querySelector(".s5wi"); return !i.textContent.trim() && !i.querySelector(".s5beats, .s5tl, .s5secbtns, .s5stl"); }).map((w) => w.dataset.w);
     ok(!blank.length, "§3 no widget is an empty box: " + blank.join());
-    const song = ws.find((w) => sc.land.find((x) => x.id === w.dataset.w).type === "song"); ok(song && /Glasshouse|Neon|NIHILOPHOBIA|Low Tide|Satellites|Copper/i.test(song.textContent), "§3 the song name widget shows the song (live, or the sample): " + (song && song.textContent.slice(0, 40)));
+    const song = ws.find((w) => sc.land.find((x) => x.id === w.dataset.w).type === "song"); ok(song && /Glasshouse|Neon|KALEIDOSCOPE|Low Tide|Satellites|Copper/i.test(song.textContent), "§3 the song name widget shows the song (live, or the sample): " + (song && song.textContent.slice(0, 40)));
     const btns = ws.map((w) => w.querySelector(".s5wbtn")).filter(Boolean); ok(btns.length >= 3 && btns.every((b) => b.scrollWidth <= b.clientWidth + 1), "§3 button labels fit their buttons (no “Previou…”)");
     const colBtn = document.getElementById("bCol"); ok(colBtn && /Colour/.test(colBtn.textContent), "§3 the ● button is labelled Colour");
     const id0 = sc.land[0].id, id1 = sc.land[1].id; SL15R.select([id0]); await frames(1);

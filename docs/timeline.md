@@ -66,6 +66,6 @@ numbers and markers.
   - each step is logged: "Menu: m:importAbleton" → "File dialog "Import Ableton project": requested" → "opened"
     → the result
 
-## Speed (zoom frame, real 8-track EIA songs, this PC, same app build)
+## Speed (zoom frame, real 8-track show songs, this PC, same app build)
 0.1.59: 10.4–10.5 ms median. Now: 10.1–10.2 ms median. A first version moved the lanes with a CSS variable on the
 scroller; that restyled everything in it each frame (+4 ms), so each lane now gets its own transform.

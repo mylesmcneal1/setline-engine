@@ -164,7 +164,7 @@ Once sections from cues have been applied to a song (or the song has any section
 - **Remove all demo / example content from the app** (Neon Rivers, Glasshouse, Low Tide, Satellites, Copper Sun, Fall Tour, etc.).
 - **On update,** remove from the user's libraries **only items marked as example data**, never anything the user imported or made. Show a one-time note with undo.
 - **A fresh install's first launch** creates and opens a **blank library** with the first-run checklist.
-- **Delete Claude Code's own test libraries** in the temp folder (e.g. "EIA 9a Test", "EIA 10c Test") once tests no longer need them, and make tests clean up after themselves.
+- **Delete Claude Code's own test libraries** in the temp folder (e.g. "Demo 9a Test", "Demo 10c Test") once tests no longer need them, and make tests clean up after themselves.
 
 ### 21. A Key Commands window (Mac and Windows)
 - **Opened from** Edit › Key Commands… (⌥⌘K / Ctrl+Alt+K); Help › Keyboard shortcuts opens it too. It replaces the read-only ⌘/ sheet (⌘/ opens this window).

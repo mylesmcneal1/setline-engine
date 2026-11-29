@@ -28,7 +28,7 @@ A time signature is a change on the tempo map, just like a tempo change. It appl
 From the real project: some songs end with a tempo change that belongs to the next song, because Live's tempo automation steps a little before the next locator.
 - **On import:** a tempo or meter change that falls within the **last bar** of a song, at or before the next song's start, belongs to the next song. Move it to bar 1 of that song, so the current song keeps its own tempo to its end.
 - **Same for meters.**
-- **Re-test on the real project:** no song's last bar should show the next song's tempo (check END OF HEARTACHE, GARDEN, HAND OF FATE, NIHILOPHOBIA, PROXIMA, PROXIMA 2 and THE RUNAWAY, which all had odd tempos in the screenshot).
+- **Re-test on the real project:** no song's last bar should show the next song's tempo (check END OF AFTERGLOW, MEADOW, EDGE OF DAWN, KALEIDOSCOPE, NORTHWIND, NORTHWIND 2 and THE RUNAWAY, which all had odd tempos in the screenshot).
 
 ## 4. Ableton import: Live's time signatures
 Read Live's time signature changes (the master track's time signature automation / `TimeSignature` events). Bring them in as meter events per song, using the same last-bar ownership rule as section 3. Update the existing `.als` tests with a fixture that has a 4/4 → 7/8 → 4/4 project.
@@ -38,7 +38,7 @@ The real project produced extra "songs" from utility locators: 5–6 called **TE
 - **Every Live locator gets a guess:** **Song · Section · Marker · Break · Ignore**. The user can change any of them from a dropdown.
 - **The guesses, in order:**
   1. A name that repeats 3+ times across the set (e.g. TERM) → **Ignore** ("repeats 6× across the set").
-  2. An unnamed locator → **Ignore** ("marks the end of SENECA"). It still ends the song, as now.
+  2. An unnamed locator → **Ignore** ("marks the end of MARLOW"). It still ends the song, as now.
   3. A name containing GTR, GUITAR, CHANGE, TUNE, TUNING, SWAP, BREAK, TALK or INTERMISSION that sits **between** songs with no audio under it → **Break** with the matching label (Gear change / Tuning / Talk / Intermission; see 9d).
   4. A locator inside a song's audio that isn't a section → **Marker**. Markers become visible markers on that song's ruler, not songs.
   5. Otherwise, a locator that starts a block of audio → **Song**.
@@ -57,7 +57,7 @@ Today the screen "goes wild with windows popping in and out" during import. Fix 
 - **Tip line:** "Copy the project to this computer's drive first. USB drives are the slow part." Show it when the source is on a removable volume.
 
 ## Re-test on the real project
-`D:\2025-2026\EIA 2026-2027 Project\EIA 2026-2027.als` imports into a **TEST library only** ("EIA 9a Test"). The drive and the project are read-only; never touch the main library. Report:
+`D:\Shows\Demo Project\Demo Show.als` imports into a **TEST library only** ("Demo 9a Test"). The drive and the project are read-only; never touch the main library. Report:
 - the marker sort results: how many were Ignored, made into Breaks, made into Markers, and how many Songs
 - the meters found
 - every tempo that was snapped (from → to)

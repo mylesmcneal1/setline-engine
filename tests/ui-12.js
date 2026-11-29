@@ -170,8 +170,8 @@ async function check12() {
 
   // ================================================================ 5. the Ableton import's Tracks step
   { const data = { project: "Test", path: "test-12.als", songs: [
-      { name: "GARDEN", tracks: [{ name: "GARDEN / 60 Kick", kind: "audio", file: null }, { name: "GARDEN / Bass DI", kind: "audio", file: null }], seconds: 100, tmap: [{ bar: 1, bpm: 100, sig: [4, 4] }], secs: [], clicks: [], cues: [] },
-      { name: "MERCY", tracks: [{ name: "MERCY / Bass DI", kind: "audio", file: null }, { name: "Pads", kind: "audio", file: null }], seconds: 100, tmap: [{ bar: 1, bpm: 120, sig: [4, 4] }], secs: [], clicks: [], cues: [] }] };
+      { name: "MEADOW", tracks: [{ name: "MEADOW / 60 Kick", kind: "audio", file: null }, { name: "MEADOW / Bass DI", kind: "audio", file: null }], seconds: 100, tmap: [{ bar: 1, bpm: 100, sig: [4, 4] }], secs: [], clicks: [], cues: [] },
+      { name: "EMBER", tracks: [{ name: "EMBER / Bass DI", kind: "audio", file: null }, { name: "Pads", kind: "audio", file: null }], seconds: 100, tmap: [{ bar: 1, bpm: 120, sig: [4, 4] }], secs: [], clicks: [], cues: [] }] };
     localStorage.removeItem("setline.ableTracks.test-12.als");
     const host = document.createElement("div"), foot = document.createElement("div"); document.body.append(host, foot);
     const r = { picks: [{ i: 0 }, { i: 1 }], opt: {} }; const p = SL12.tracksStep(data, r, host, foot); await frames(2);
@@ -187,10 +187,10 @@ async function check12() {
     const el2 = host.querySelectorAll(".tnm12")[1]; el2.dispatchEvent(new MouseEvent("dblclick", { bubbles: true })); await frames(1);
     const ed2 = SL10a.editing(); if (ed2) { ed2.el.textContent = "Bass"; ed2.el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); await frames(1); }
     ok(!!host.querySelector(".tsame12") === false || /also in/.test(host.querySelector(".tsame12").textContent), "renaming offers the same name in other songs when Live's name matches");
-    foot.querySelector("#tk12go").click(); ok((await p) === "ok" && r.opt.trk && r.opt.trk.names["GARDEN|GARDEN / 60 Kick"] === "Kick In", "Import keeps the names for the import");
+    foot.querySelector("#tk12go").click(); ok((await p) === "ok" && r.opt.trk && r.opt.trk.names["MEADOW|MEADOW / 60 Kick"] === "Kick In", "Import keeps the names for the import");
     ok(!!localStorage.getItem("setline.ableTracks.test-12.als"), "…and remembers them for this project");
     const keep = ABLE_OPT; ABLE_OPT = ableOpt(r.opt); const so = SLAble.song(data.songs[0]).so; ABLE_OPT = keep;
-    ok(so.tracks.includes("Kick In") && so.tracks.includes("Bass") && so.tfull["Kick In"] === "GARDEN / 60 Kick", "the import uses them: " + so.tracks.join());
+    ok(so.tracks.includes("Kick In") && so.tracks.includes("Bass") && so.tfull["Kick In"] === "MEADOW / 60 Kick", "the import uses them: " + so.tracks.join());
     host.remove(); foot.remove(); }
 
   // ================================================================ the core conventions

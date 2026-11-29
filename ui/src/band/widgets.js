@@ -150,14 +150,14 @@ export function sampleShow() {
   const sec = (id, name, type, b0, nb) => ({ id, name, type, t0: bars[b0 - 1][0], t1: (bars[b0 - 1 + nb] || [t])[0], bars: nb, notes: { drums: name === "Chorus" ? "Ride, push the fills" : "Hats, half time" } });
   const secs = [sec(1, "Intro", "intro", 1, 8), sec(2, "Verse A", "verse", 9, 16), sec(3, "Pre", "pre", 25, 8), sec(4, "Chorus", "chorus", 33, 16), sec(5, "Verse B", "verse", 49, 16), sec(6, "Bridge", "bridge", 65, 16), sec(7, "Outro", "outro", 81, 16)];
   const cues = secs.slice(1).map((s) => ({ t: s.t0, text: s.name.replace(/ [AB]$/, "") }));
-  const songs = { s1: { name: "Mercy", len: 212, bars, secs, cues: [], patches: {}, fields: {} }, s2: { name: "Seneca", len: 227, bars, secs, cues: [], patches: {}, fields: {} },
-    s3: { name: "NIHILOPHOBIA", len: 281, bars, secs, cues, patches: { "Brett · Quad Cortex": [{ t: 0, name: "Preset 17A · Scene B" }] }, fields: {} },
-    s4: { name: "HAND OF FATE", len: 225, bars, secs, cues: [], patches: {}, fields: {} } };
+  const songs = { s1: { name: "Ember", len: 212, bars, secs, cues: [], patches: {}, fields: {} }, s2: { name: "Marlow", len: 227, bars, secs, cues: [], patches: {}, fields: {} },
+    s3: { name: "KALEIDOSCOPE", len: 281, bars, secs, cues, patches: { "Sam · Quad Cortex": [{ t: 0, name: "Preset 17A · Scene B" }] }, fields: {} },
+    s4: { name: "EDGE OF DAWN", len: 225, bars, secs, cues: [], patches: {}, fields: {} } };
   const order = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"].map((id) => ({ id, after: { mode: "stop" } }));
-  for (let i = 5; i <= 11; i++) songs["s" + i] = { name: ["Proxima II", "Death Avenue", "End of Heartache", "Hourglass", "Garden", "Seneca II", "Line Check"][i - 5], len: 240, bars, secs, cues: [], patches: {}, fields: {} };
+  for (let i = 5; i <= 11; i++) songs["s" + i] = { name: ["Northwind II", "Paper Avenue", "End of Afterglow", "Saltwater", "Meadow", "Marlow II", "Last Light"][i - 5], len: 240, bars, secs, cues: [], patches: {}, fields: {} };
   return { t: "show", sample: true, setlist: { id: "L", name: "Winter run", finishBy: "", order }, songs, fields: [] };
 }
-export function sampleState() { return { cur: "s3", idx: 2, playing: true, soundcheck: null, vamp: null, loop: false, jumpQ: null, next: { id: "s4", name: "HAND OF FATE", vname: "" }, pos: 0, pc: false, tf: "" }; }
+export function sampleState() { return { cur: "s3", idx: 2, playing: true, soundcheck: null, vamp: null, loop: false, jumpQ: null, next: { id: "s4", name: "EDGE OF DAWN", vname: "" }, pos: 0, pc: false, tf: "" }; }
 
 // ---------------------------------------------------------------- text that fits its box
 let MC = null;
@@ -180,7 +180,7 @@ const CAL = new Map();
 function calib(weight, fam) {
   const k = `${weight}|${fam || ""}`; let c = CAL.get(k); if (c !== undefined) return c;
   c = 1;
-  try { if (document.body) { const s = document.createElement("span"), t = "Mercy Dies With You · 0123456789 hold to press";
+  try { if (document.body) { const s = document.createElement("span"), t = "Ember Falls With You · 0123456789 hold to press";
     s.style.cssText = `position:absolute;left:-9999px;top:0;white-space:nowrap;font:${weight || 700} ${refOf(fam)}px ${famCss(fam)};letter-spacing:0`; s.textContent = t; document.body.appendChild(s);
     MC.font = `${weight || 700} ${refOf(fam)}px ${famCss(fam)}`; const cw = MC.measureText(t).width, dw = s.getBoundingClientRect().width; s.remove(); if (cw > 0 && dw > 0) c = Math.max(1, dw / cw); } } catch (e) { c = 1; }
   CAL.set(k, c); return c;
@@ -362,7 +362,7 @@ export function render(w, env) {
       const val = cfg.field ? (cfg.which !== "next" && sid && show ? L.fieldValueAt(show, sid, cfg.field, st.playing ? pos : 0) : fieldOf(sid, cfg.field)) || "–" : env.editor ? "Drop D" : "Pick a field";
       h = value({ cap: cfg.field ? fname(cfg.field) + (cfg.which === "next" ? " · next song" : "") : env.editor ? "Song field" : "", big: val, lines: 2, f: uiF, wt: 800 }); break; }
     case "until": { let o;
-      if (!cfg.field) o = env.editor ? { cap: "Tuning → Drop C", big: "2:40", sub: "for “Death Avenue”", bar: 0.4 } : { big: "Pick a field" };
+      if (!cfg.field) o = env.editor ? { cap: "Tuning → Drop C", big: "2:40", sub: "for “Paper Avenue”", bar: 0.4 } : { big: "Pick a field" };
       else { const u = show ? L.untilNextChange(show, st.idx, st.playing ? pos : 0, cfg.field) : null;
         if (!u) o = { cap: fname(cfg.field), big: "No change", sub: "for the rest of the set" };
         else { const also = cfg.also ? fieldOf(u.songId, cfg.also) : ""; o = { cap: `${fname(cfg.field)} → ${u.value}${also ? " · " + also : ""}`, big: u.inSec === null ? "after " + u.after : L.fmtTime(u.inSec), measure: u.inSec === null ? "" : "00:00", sub: `for “${u.songName}”`, bar: u.progress }; } }

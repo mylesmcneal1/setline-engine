@@ -31,7 +31,7 @@ async function check16() {
     ok(tiles().length === all.length, `§1 a tile per widget: ${tiles().length} of ${all.length}`);
     const blank = tiles().filter((t) => { const i = t.querySelector(".rwnat .s5wi"); return !i || (!i.textContent.trim() && !i.querySelector(".s5beats, .s5tl, .s5secbtns, .s5stl, .s5dots, svg")); }).map((t) => t.dataset.add);
     ok(!blank.length, "§1 every tile is a live miniature (drawn by the device's renderer): blank " + blank.join());
-    const song = document.querySelector('.rwt[data-add="song"] .rwnat'); ok(song && /NIHILOPHOBIA|Glasshouse|Neon|Low Tide|Satellites|Copper|Paper/i.test(song.textContent), "§1 the song tile shows the song (live or the sample): " + (song && song.textContent.slice(0, 30)));
+    const song = document.querySelector('.rwt[data-add="song"] .rwnat'); ok(song && /KALEIDOSCOPE|Glasshouse|Neon|Low Tide|Satellites|Copper|Paper/i.test(song.textContent), "§1 the song tile shows the song (live or the sample): " + (song && song.textContent.slice(0, 30)));
     SL16R.lib.find("clock"); await frames(1);
     ok(tiles().length >= 2 && tiles().every((t) => /clock/i.test(t.textContent + " " + t.getAttribute("aria-label")) || ["clock", "curfew", "songLeft", "setLeft"].includes(t.dataset.add)), "§1 search: " + tiles().map((t) => t.dataset.add).join());
     SL16R.lib.find("zzzz"); await frames(1); ok(!tiles().length && /No widget matches/.test(document.getElementById("rwTiles").textContent), "§1 search with no match says so");
@@ -194,7 +194,7 @@ async function check16() {
         const [wc, hc] = phone ? D.phoneSize(type) : [D.WIDGETS[type].w, D.WIDGETS[type].h], bw = Math.round(wc * cw - 6), bh = Math.round(hc * ch - 6);
         for (const [v] of D.variantsOf(type)) for (const longName of [false, true]) {
           const w = { id: "t", type, v, cfg: type === "label" ? { text: "Watch the MD" } : type === "checklist" ? { items: ["Tuned", "Spare ready", "In-ears on"] } : {}, st: {} };
-          const s2 = longName ? { ...st, next: { id: "s4", name: "The End of Heartache (Extended)", vname: "Acoustic" } } : st, sh2 = longName ? { ...sh, songs: { ...sh.songs, s3: { ...song, name: "The End of Heartache (Live)" } } } : sh;
+          const s2 = longName ? { ...st, next: { id: "s4", name: "The End of Afterglow (Extended)", vname: "Acoustic" } } : st, sh2 = longName ? { ...sh, songs: { ...sh.songs, s3: { ...song, name: "The End of Afterglow (Live)" } } } : sh;
           const box = document.createElement("div"); box.className = "s5wi"; box.setAttribute("style", D.boxStyle(w) + `;position:absolute;left:0;top:0;width:${bw}px;height:${bh}px`); host.appendChild(box);
           const out = D.render(w, env({ width: bw, height: bh }, { st: s2, show: sh2, song: sh2.songs.s3 })); box.innerHTML = out.html; box.classList.toggle("top", !!out.top); count++;
           const B0 = box.getBoundingClientRect(), why = [];

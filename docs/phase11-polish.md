@@ -3,7 +3,7 @@
 The user's screenshots from the band's 2015 MacBook (macOS 12, 1280×800) are in `docs/design/phase11/`:
 - `version-arrows.png`: the ‹ › version arrows under the ⋯ button in a setlist row
 - `rename-box.png`: renaming opens a floating box offset from the name
-- `garden-sections-click.png`: GARDEN, with suggested sections, the click clip editor zoomed out, cues and audio tracks
+- `meadow-sections-click.png`: MEADOW, with suggested sections, the click clip editor zoomed out, cues and audio tracks
 - `sections-not-straight.png`: after "Make sections from cues", the sections stack on two lines
 
 Everything must work in macOS 12's WebKit (test there in CI) and fit at 1280×800.
@@ -39,7 +39,7 @@ Renaming opens a floating box offset from the name (`rename-box.png`).
 In the setlist, songs that have versions get a coloured outline whether or not they're playing. Remove it. "Album ▾" and the dots already show that a song has versions. Keep the real indicators: the playing song shows a green number and ▶, the selected song gets a lighter background, and keyboard focus is a thin grey ring.
 
 ## 6. Clearer suggested sections
-In `garden-sections-click.png` the suggested sections (dashed) are hard to read as suggestions, and the "Make these 9 sections" / "Edit…" buttons cover the section names.
+In `meadow-sections-click.png` the suggested sections (dashed) are hard to read as suggestions, and the "Make these 9 sections" / "Edit…" buttons cover the section names.
 - **Ghost sections** use their section colours at low opacity, with a small "Suggested" tag on the first one.
 - **The buttons move to a slim bar above the Sections row,** never on top of it: "9 sections suggested from your cues · Use them · Edit… · Dismiss".
 - **Dismiss** hides the suggestion for that song. Sections › "From cues" in the header brings it back.
@@ -49,11 +49,11 @@ In `sections-not-straight.png`, Intro sits on one line and Verse 1 drops to a se
 - **Sections never overlap:** each section runs exactly from its start bar to the next section's start. Making sections from cues, editing, moving or resizing a section all trim or snap to keep that true.
 - **Section starts snap to the bar line** of the cue's bar (a cue a beat or two early, as in a pickup, starts the section on that bar's downbeat).
 - **The Sections row is always a single line.** It never stacks, and never draws over the tracks below.
-- **Repair on open:** any song whose sections overlap gets repaired once, with an undo note ("Straightened 3 sections in GARDEN · Undo").
-- **Tests:** overlapping cue-derived sections become one straight row, on GARDEN's Extended intro version and a fixture.
+- **Repair on open:** any song whose sections overlap gets repaired once, with an undo note ("Straightened 3 sections in MEADOW · Undo").
+- **Tests:** overlapping cue-derived sections become one straight row, on MEADOW's Extended intro version and a fixture.
 
 ## 8. A click editor that's readable zoomed out
-In `garden-sections-click.png`:
+In `meadow-sections-click.png`:
 - the notes merge into a solid yellow bar
 - the ruler numbers pile into "10111213…"
 - the velocity strip is a solid block
@@ -70,9 +70,9 @@ In `garden-sections-click.png`:
 The cue lane shows repeated "Four" labels with "One / Two / Three" crushed into thin lines. When a count-in's labels would overlap, show one "1-2-3-4" label for the group, and for section-word cues, one label per cue. Zoomed in, show them as now. Labels never overlap each other or a section.
 
 ## 10. No song-name prefix on track names
-Imported tracks are named "GARDEN / 60…", so the useful part is cut off. Inside a song, drop a leading "<song name> / " (or "<song name> - ") from track names, on import and as a one-time cleanup of existing songs (with undo). The full name stays in the track's tooltip.
+Imported tracks are named "MEADOW / 60…", so the useful part is cut off. Inside a song, drop a leading "<song name> / " (or "<song name> - ") from track names, on import and as a one-time cleanup of existing songs (with undo). The full name stays in the track's tooltip.
 
-## 11. The rest of `garden-sections-click.png`
+## 11. The rest of `meadow-sections-click.png`
 - **Waveforms are scaled to fit the lane height,** as a display-only normalisation per clip, so quiet tracks are visible. The sound is unchanged. Add a small "×N" badge when the display is boosted more than 4×.
 - **When a header is narrow,** shorten the track name first and keep the output picker readable ("Out 1", never "Outp…").
 - **The horizontal scrollbar** gets its own space below the lanes, not over the modeler track's "Preset 5" label.

@@ -1,4 +1,4 @@
-// set.Line 10c: merge songs as versions. Live has no versions, so "GARDEN" and "GARDEN (EXTENDED INTRO)" come in as
+// set.Line 10c: merge songs as versions. Live has no versions, so "MEADOW" and "MEADOW (EXTENDED INTRO)" come in as
 // two songs; merged, the second is a version of the first with its own timeline (its own tracks and audio, tempo
 // map, time signatures, sections, click clip and cues). It's still the same song: same name, colour, fields and
 // presets. The Versions ▾ picker lists both kinds (the 6e versions made from sections, and these).
@@ -100,7 +100,7 @@
     return n;
   }
 
-  // ================================================================ variants: "GARDEN (EXTENDED INTRO)" is a version of "GARDEN"
+  // ================================================================ variants: "MEADOW (EXTENDED INTRO)" is a version of "MEADOW"
   const VW = new Set(["EXT", "EXTENDED", "INTRO", "ALT", "ALTERNATE", "ACOUSTIC", "SHORT", "RADIO", "EDIT", "LIVE", "V2", "2"]);
   const norm = (n) => String(n || "").toUpperCase().replace(/[()[\]{}\-_.,:;/]+/g, " ").replace(/\s+/g, " ").trim();
   const nice = (rest) => { const w = rest.split(" ").filter(Boolean).map((x) => (x === "V2" ? "V2" : x.toLowerCase())); const s = w.join(" "); return s ? s[0].toUpperCase() + s.slice(1) : "Version"; };

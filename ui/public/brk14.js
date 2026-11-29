@@ -42,7 +42,7 @@
         <span class="bk14step"><button type="button" data-d="1" title="5 s longer (⇧ 30 s)" aria-label="Longer">▲</button><button type="button" data-d="-1" title="5 s shorter (⇧ 30 s)" aria-label="Shorter">▼</button></span>
         <span class="bk14pre">${PRESETS.map((x) => `<button type="button" class="mono" data-s="${x}">${mmss(x)}</button>`).join("")}</span></div>
       <label class="bk14l" for="bk14note">Note for the band <small>(optional)</small></label>
-      <input id="bk14note" class="bk14in" maxlength="200" spellcheck="false" autocomplete="off" placeholder="Brett: baritone, capo off" value="${esc(v.note)}">
+      <input id="bk14note" class="bk14in" maxlength="200" spellcheck="false" autocomplete="off" placeholder="Sam: baritone, capo off" value="${esc(v.note)}">
       <label class="bk14l">When the time runs out</label>
       <div class="bk14seg" role="radiogroup"><button type="button" data-r="wait">Wait for Play</button><button type="button" data-r="start">Start next song</button></div>
       <div class="bk14f">${b ? `<button type="button" class="bk14more" title="Play a loop during the break, send the next song's presets at its start">More…</button>` : ""}<span style="flex:1"></span><button type="button" class="btn line bk14c">Cancel</button><button type="button" class="btn pri bk14ok">${b ? "Save" : "Add break"} <span aria-hidden="true">↩</span></button></div>`;

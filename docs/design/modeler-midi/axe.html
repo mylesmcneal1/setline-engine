@@ -67,7 +67,7 @@ const MAX=58;
 document.getElementById('ruler').innerHTML=[1,9,17,25,33,41,49,57].map(b=>`<span style="left:${(b-1)/MAX*100+.3}%">${b}</span>`).join('');
 const S=[[0,8,'Intro','--s-intro'],[8,16,'Verse 1','--s-verse'],[24,14,'Chorus 1','--s-chorus'],[38,4,'Turn','--s-pre'],[42,16,'Verse 2','--s-verse']];
 document.getElementById('secs').innerHTML=S.map(s=>`<span style="left:calc(${s[0]/MAX*100}% + 1px);width:calc(${s[1]/MAX*100}% - 2px);background:var(${s[3]})">${s[2]}</span>`).join('');
-const P=[[0,58,'414','Seneca Lead']];
+const P=[[0,58,'414','Marlow Lead']];
 const Z=[[0,8,3],[8,16,0],[24,14,2,1],[38,4,7],[42,16,0]];
 document.getElementById('qclane').innerHTML=P.map(p=>`<div class="preset" style="left:calc(${p[0]/MAX*100}% + 5px);width:calc(${p[1]/MAX*100}% - 10px)">Preset ${p[2]} <b>· ${p[3]}</b></div>`).join('')+
  Z.map(z=>{const s=SC[z[2]];return `<div class="scene${z[3]?' sel':''}" style="left:calc(${z[0]/MAX*100}% + 3px);width:calc(${z[1]/MAX*100}% - 6px);background:${s[2]}"><i>${s[0]}</i>${s[1]}</div>`}).join('')+
@@ -76,7 +76,7 @@ document.getElementById('popgrid').innerHTML=SC.map((s,i)=>`<div class="qcb${i==
 document.getElementById('right').innerHTML=`<div class="rh"><span class="tab2" style="background:#ff9f0a"></span><h2>Lead rig</h2><small>MIDI track</small></div>
 <div class="card"><h3>Device</h3><div class="devsel"><span>Quad Cortex</span><span class="on" style="background:#ff9f0a;color:#2b1600">Axe-Fx III</span><span>Helix</span><span>Kemper</span><span>Generic</span></div>
 <div class="f" style="margin-top:8px"><span>Port · Channel</span><span class="sel2">USB MIDI 2 · 2 ▾</span></div><div class="f"><span>Scene Select CC</span><span class="sel2">34</span></div><div style="font-size:11px;color:var(--muted)">Must match Setup › MIDI/Remote › Scene Select on your Axe-Fx III.</div></div>
-<div class="card"><h3>Preset</h3><div style="display:flex;align-items:center;gap:10px;margin-top:2px"><span class="mono" style="font-size:30px;font-weight:700;color:#ff9f0a">414</span><div><b>Seneca Lead</b><div style="font-size:11px;color:var(--muted)">Bank 3 · PC 30 (sent automatically)</div></div></div>
+<div class="card"><h3>Preset</h3><div style="display:flex;align-items:center;gap:10px;margin-top:2px"><span class="mono" style="font-size:30px;font-weight:700;color:#ff9f0a">414</span><div><b>Marlow Lead</b><div style="font-size:11px;color:var(--muted)">Bank 3 · PC 30 (sent automatically)</div></div></div>
 <div style="margin-top:10px;background:var(--s3);border-radius:7px;padding:6px 10px;font-size:12px;color:var(--muted)">⌕ Search presets by number or name…</div></div>
 <div class="card"><h3>Scenes · colours match your FC-12</h3><div class="qcgrid">${SC.map((s,i)=>`<div class="qcb" style="background:${s[2]}">${s[0]}<small>${s[1]}</small></div>`).join('')}</div>
 <div style="font-size:11px;color:var(--muted);margin-top:8px">Numbered 1–8 like the Axe-Fx III. Names and colours are saved with preset 414.</div></div>`;

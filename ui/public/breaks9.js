@@ -118,7 +118,7 @@
       <label class="bl9">Label</label><div class="bseg9" id="bLab">${LABELS.map((l) => `<button data-v="${l}" class="${b.label === l ? "on" : ""}">${l}</button>`).join("")}<button data-v="custom" class="${lab === "custom" ? "on" : ""}">Custom…</button></div>
       ${lab === "custom" ? `<input id="bCustom" maxlength="24" value="${esc(b.label)}" placeholder="Your label" spellcheck="false">` : ""}
       <label class="bl9">Length</label><input id="bLen" class="mono blen9" value="${mmss(+b.len || 0)}" placeholder="0:45" spellcheck="false">
-      <label class="bl9">Note for the band</label><textarea id="bNote" rows="2" maxlength="200" placeholder="Brett: swap to the baritone · Nick: capo off">${esc(b.note || "")}</textarea>
+      <label class="bl9">Note for the band</label><textarea id="bNote" rows="2" maxlength="200" placeholder="Sam: swap to the baritone · Alex: capo off">${esc(b.note || "")}</textarea>
       <label class="bl9">When the time runs out</label><div class="bseg9 two" id="bRun"><button data-v="wait" class="${b.runout !== "start" ? "on" : ""}">Wait for Play</button><button data-v="start" class="${b.runout === "start" ? "on" : ""}">Start next song</button></div>
       <label class="bl9">During the break</label><div class="bseg9 two" id="bDur"><button data-v="silence" class="${b.during !== "loop" ? "on" : ""}">Silence</button><button data-v="loop" class="${b.during === "loop" ? "on" : ""}">Play a loop / pad…</button></div>
       ${b.during === "loop" ? `<div class="bloop9"><select id="bLoopSong"><option value="">Choose a song…</option>${songsIn.map((s) => `<option value="${s.id}" ${s.id === loop.song ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>

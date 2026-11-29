@@ -40,9 +40,9 @@ const HOST = (cfg) => {
   const H = (window.__host = { sent: 0, locates: 0, start: hostNow(), playing: true, pc: false, delay: cfg.delay, jumpAt: cfg.jumpAt || 0, songPos: () => (hostNow() - H.start) / 1000 });
   const bars = []; let t = 0; for (let i = 0; i < 64; i++) { bars.push([+t.toFixed(4), 4, 4, 120]); t += 2; }
   const secs = [["Intro", "intro", 1, 8], ["Verse A", "verse", 9, 16], ["Chorus", "chorus", 25, 16], ["Bridge", "bridge", 41, 8], ["Outro", "outro", 49, 16]].map(([name, type, b, n], i) => ({ id: i + 1, name, type, t0: bars[b - 1][0], t1: (bars[b - 1 + n] || [128])[0], bars: n, notes: {} }));
-  const song = { name: "Mercy Dies With You", len: 128, bars, secs, cues: secs.slice(1).map((x) => ({ t: x.t0, text: x.name.replace(/ A$/, "") })), patches: {}, fields: {} };
+  const song = { name: "Ember Falls With You", len: 128, bars, secs, cues: secs.slice(1).map((x) => ({ t: x.t0, text: x.name.replace(/ A$/, "") })), patches: {}, fields: {} };
   const show = { t: "show", setlist: { id: "L", name: "Set", finishBy: "", order: [{ id: "s1", after: { mode: "stop" } }, { id: "s2", after: { mode: "stop" } }, { id: "s3", after: { mode: "stop" } }, { id: "s4", after: { mode: "stop" } }] },
-    songs: { s1: song, s2: { ...song, name: "Phantom Enemy" }, s3: { ...song, name: "Seneca" }, s4: { ...song, name: "The End of Heartache" } }, fields: [] };
+    songs: { s1: song, s2: { ...song, name: "Silver Static" }, s3: { ...song, name: "Marlow" }, s4: { ...song, name: "The End of Afterglow" } }, fields: [] };
   H.show = show;
   class FakeWS {
     constructor() { this.readyState = 0; this.q = 0; H.ws = this; setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 20); }
@@ -62,7 +62,7 @@ const HOST = (cfg) => {
     if (!H.ws || H.ws.readyState !== 1) return;
     if (H.jumpAt && !H.jumped && (hostNow() - H.start) / 1000 > H.jumpAt) { H.jumped = true; H.start -= 10000; H.locates++; } // a locate: 10 s ahead
     const sec = H.songPos();
-    H.ws.deliver({ t: "state", h: hostNow(), tr: { playing: H.playing, seconds: sec, songId: "s1" }, cur: "s1", idx: 0, playing: H.playing, soundcheck: null, vamp: null, loop: false, jumpQ: null, next: { id: "s2", name: "Phantom Enemy", vname: "" }, pos: sec, pc: H.pc, tf: "" });
+    H.ws.deliver({ t: "state", h: hostNow(), tr: { playing: H.playing, seconds: sec, songId: "s1" }, cur: "s1", idx: 0, playing: H.playing, soundcheck: null, vamp: null, loop: false, jumpQ: null, next: { id: "s2", name: "Silver Static", vname: "" }, pos: sec, pc: H.pc, tf: "" });
     H.sent++;
   }, 66);
 };

@@ -19,7 +19,7 @@ A **Break** is a setlist item that isn't a song: time between songs for a gear c
 ## Break inspector (right panel, when a Break is selected)
 - **Label:** chips Gear change · Tuning · Talk · Intermission · Custom… (custom text, max 24 characters)
 - **Length:** m:ss
-- **Note for the band:** free text, e.g. "Brett: swap to the baritone · Nick: capo off"
+- **Note for the band:** free text, e.g. "Sam: swap to the baritone · Alex: capo off"
 - **When the time runs out:**
   - **Wait for Play** (default)
   - **Start next song:** it starts automatically, with the count-in if the song has one
@@ -33,7 +33,7 @@ A **Break** is a setlist item that isn't a song: time between songs for a gear c
 - **Perform view during a break:**
   - the label in the accent colour, a **huge countdown** (0:32) and a progress bar
   - the note
-  - "Next: HAND OF FATE · 180 BPM · Drop B · press Play when ready" (or "starts automatically in 0:32")
+  - "Next: EDGE OF DAWN · 180 BPM · Drop B · press Play when ready" (or "starts automatically in 0:32")
 - **Band screens** show the same: the countdown, the note and the next song. The "Until next change" widget treats a break like a song.
 - **When it runs out with Wait for Play:** the countdown turns red and counts up ("+0:12 over") until Play.
 - **Pressing Play during a break:** with Wait for Play, the next song starts at once; with Start next song, Play starts it early.

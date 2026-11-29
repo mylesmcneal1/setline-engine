@@ -167,8 +167,8 @@ const show = {
   check("16 §4 Play + Sync MIDI may sync", allowed(scr("compact"), "syncMidi", "p").ok && !allowed(scr("big"), "syncMidi", "p").ok && !allowed(scr("hold"), "syncMidi", "p").ok);
   check("16 §4 still no level, gain or mute from any widget", all.every((t) => !["level", "gain", "mute", "volume"].some((c) => allowed({ land: [{ id: "x", type: t, v: "compact" }], port: [] }, c, "x").ok)));
   // text that wraps: fits the box (the Node estimate: 0.6 em a letter)
-  const fw = fitWrap("Mercy Dies With You", 300, 120, 400, 800, "", 1.08);
-  check("16 §4 wrapped text fits its box", fw.lines >= 1 && fw.px * fw.lines * 1.08 <= 120 && "Mercy".length * 0.6 * fw.px <= 300, fw);
+  const fw = fitWrap("Ember Falls With You", 300, 120, 400, 800, "", 1.08);
+  check("16 §4 wrapped text fits its box", fw.lines >= 1 && fw.px * fw.lines * 1.08 <= 120 && "Ember".length * 0.6 * fw.px <= 300, fw);
   const old = render({ id: "o", type: "playStop", cfg: { col: "#bf5af2" } }, { st: { playing: false }, r: { width: 200, height: 120 }, now: 0 });
   check("16 §4 an old button keeps its colour (Big style)", /background:#bf5af2/.test(old.html), old.html.slice(0, 160));
 }

@@ -36,8 +36,8 @@ WebKit), the core test (click notes in mixed meters on exact samples). Mockup: `
   clip and cues. It's still the same song (name, colour, fields, presets). The Versions ▾ picker lists both kinds;
   the version strip marks these "own timeline".
 - **At import (step 2 of the Ableton window):** a song whose name is another's plus variant words (EXT, EXTENDED,
-  INTRO, EXTENDED INTRO, ALT, ALTERNATE, ACOUSTIC, SHORT, RADIO, EDIT, LIVE, V2, (2)) is suggested: "Merge GARDEN
-  (EXTENDED INTRO) into GARDEN as a version named Extended intro", ticked. Untick it, pick another main song, or
+  INTRO, EXTENDED INTRO, ALT, ALTERNATE, ACOUSTIC, SHORT, RADIO, EDIT, LIVE, V2, (2)) is suggested: "Merge MEADOW
+  (EXTENDED INTRO) into MEADOW as a version named Extended intro", ticked. Untick it, pick another main song, or
   rename the version.
 - **In the library:** select two or more songs › **Merge as versions…** (Library menu, the selection's right-click
   and ⋯, ⌘K): pick the main song; the others become its versions. **Unmerge version** (shown version) makes it a

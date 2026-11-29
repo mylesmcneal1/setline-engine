@@ -156,7 +156,7 @@
     const wave = (c, k) => `<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path fill="${c}" opacity=".85" d="M0 15 ${Array.from({ length: 150 }, (_, i) => { const h = 3 + Math.abs(Math.sin(i * 0.37 + k) * 9 + Math.sin(i * 1.7 + k * 2) * 4); return `L${i * 2} ${15 - h} L${i * 2 + 1} ${15 + h}`; }).join(" ")} L300 15Z"/></svg>`;
     return `<div class="lk-prev"><div class="lk-cap">Live preview</div>
       <div class="lk-tr">${document.querySelector(".transport") ? document.querySelector(".transport").outerHTML.replace(/ id="[^"]*"/g, "") : ""}${document.querySelector(".lcd") ? document.querySelector(".lcd").outerHTML.replace(/ id="[^"]*"/g, "") : ""}</div>
-      <div class="lk-song"><b class="lk-title">DEATH AVENUE</b><span class="lk-chip">180 BPM</span><span class="lk-chip">4/4 → 7/8 at 89</span></div>
+      <div class="lk-song"><b class="lk-title">PAPER AVENUE</b><span class="lk-chip">180 BPM</span><span class="lk-chip">4/4 → 7/8 at 89</span></div>
       <div class="lk-secs">${tr.map((c, i) => `<i style="background:${c}">${["Intro", "Verse 1", "Pre", "Chorus", "Verse 2", "Chorus", "Bridge", "Chorus", "Outro"][i]}</i>`).join("")}</div>
       ${lanes.map(([n, c], i) => `<div class="lk-lane" style="--c:${c}"><span>${n}</span><div>${i === 0 ? `<svg viewBox="0 0 300 30" preserveAspectRatio="none">${Array.from({ length: 48 }, (_, k) => `<rect x="${k * 6.25}" y="${k % 4 ? 9 : 3}" width="1.6" height="${k % 4 ? 12 : 24}" fill="${c}"/>`).join("")}</svg>` : i === 1 ? `<em>Intro</em><em>Verse 1</em><em>Chorus</em>` : wave(c, i)}</div></div>`).join("")}</div>`;
   }

@@ -22,7 +22,7 @@ One slim row per song: setlist order, then "Not in this set". A row opens inline
 time** (on by default) closes the others. **Collapse all** (⌥⌘←).
 
 Speed: opening or closing a row draws only that row (and the one it closes); the other rows stay the same elements.
-Measured on the development PC with the real 8-track EIA songs: open 51.5 → 18.4 ms median, close 48.7 → 20 ms, a
+Measured on the development PC with the real 8-track show songs: open 51.5 → 18.4 ms median, close 48.7 → 20 ms, a
 zoom frame 44.6 → 10.7 ms. Settings › Diagnostics › "Show timing (9b)" shows the same medians measured on the machine
 in use (the Mac).
 

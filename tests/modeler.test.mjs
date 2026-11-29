@@ -28,12 +28,12 @@ check("the picker's words: Sends CC 43 = 2 (Scene C) on Ch 1", M.describe("qc", 
 check("raw events read back as presets / scenes (Generic -> QC)", M.classify("qc", {}, { kind: "pc", pc: 0, msb: 1 }) === "preset" && M.presetOf("qc", { kind: "pc", pc: 0, msb: 1 }) === 129 && M.classify("qc", {}, { kind: "cc", cc: 43, val: 3 }) === "scene" && M.classify("qc", {}, { kind: "cc", cc: 7, val: 3 }) === null);
 
 // ---- preset fields: inheritance and override
-const lib = { qc: { 129: { name: "Glasshouse Rig", fields: { tuning: "Drop C", guitar: "Baritone" } } }, axe: { 414: { name: "Seneca Lead", fields: { tuning: "E standard" } } } };
+const lib = { qc: { 129: { name: "Glasshouse Rig", fields: { tuning: "Drop C", guitar: "Baritone" } } }, axe: { 414: { name: "Marlow Lead", fields: { tuning: "E standard" } } } };
 const used = [{ dev: "qc", preset: 129 }];
 check("a song using 17A inherits its Tuning", eq(M.fieldValue("tuning", undefined, used, lib), { value: "Drop C", from: "preset", dev: "qc", preset: 129 }), M.fieldValue("tuning", undefined, used, lib));
 check("a song (or version) value overrides the preset's", eq(M.fieldValue("tuning", "Drop D", used, lib), { value: "Drop D", from: "song" }));
 check("the first preset with the field wins; none: empty", M.fieldValue("tuning", "", [{ dev: "axe", preset: 414 }, ...used], lib).value === "E standard" && M.fieldValue("pickup", "", used, lib).value === "");
-check("scene names and colours default to A-H / 1-8 and the palette", (() => { const i = M.presetInfo(lib, "axe", 414); return i.name === "Seneca Lead" && i.scenes[2].label === "3" && i.scenes[2].name === "" && i.scenes[2].col === M.SCENE_COLS[2]; })());
+check("scene names and colours default to A-H / 1-8 and the palette", (() => { const i = M.presetInfo(lib, "axe", 414); return i.name === "Marlow Lead" && i.scenes[2].label === "3" && i.scenes[2].name === "" && i.scenes[2].col === M.SCENE_COLS[2]; })());
 
 // ---- drag-and-drop model (positions in beats; 4/4, bar b beat k = (b-1)*4 + k-1)
 const pos = (e) => (e.bar - 1) * 4 + ((e.beat || 1) - 1), at = (x) => ({ bar: Math.floor(x / 4) + 1, beat: (x % 4) + 1 }), END = 64;

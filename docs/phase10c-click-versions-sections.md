@@ -37,13 +37,13 @@ Mockup: `docs/design/phase10/c1-click.png` (the user: "that's exactly what I wan
 **Tests:** playback timing of the notes (sample-accurate), mixed meters, fill and refill, patterns, migration with no audible change, and the import mapping.
 
 ## 2. Merge songs as versions
-Live has no versions, so "GARDEN" and "GARDEN (EXTENDED INTRO)" come in as two songs. The same goes for PROXIMA II and PROXIMA II (EXTENDED INTRO).
+Live has no versions, so "MEADOW" and "MEADOW (EXTENDED INTRO)" come in as two songs. The same goes for NORTHWIND II and NORTHWIND II (EXTENDED INTRO).
 
 **A version can have its own timeline.** Today (6e) versions are made from sections of the main arrangement. Add a second kind: a version with **its own timeline** (its own tracks/audio, tempo map, meter map, sections, click clip and cues). It's still the same song: same name, colour, fields, presets and band-screen notes. The Versions ▾ picker lists both kinds.
 
 **At import (the 9a Sort step):**
 - **Detect variants:** a song whose name is another song's name plus a variant word, case-insensitive: `EXT`, `EXTENDED`, `INTRO`, `EXTENDED INTRO`, `ALT`, `ALTERNATE`, `ACOUSTIC`, `SHORT`, `RADIO`, `EDIT`, `LIVE`, `V2`, `(2)`.
-- **Suggest:** "Merge GARDEN (EXTENDED INTRO) into GARDEN as a version", ticked by default. The user can untick it or pick a different main song. The version name defaults to the leftover words in title case ("Extended intro") and can be edited.
+- **Suggest:** "Merge MEADOW (EXTENDED INTRO) into MEADOW as a version", ticked by default. The user can untick it or pick a different main song. The version name defaults to the leftover words in title case ("Extended intro") and can be edited.
 
 **In the library:**
 - **Select two or more songs** (select mode or the Library menu) and choose **Merge as versions…**. Pick the main song; the others become versions with their own timelines.
@@ -54,7 +54,7 @@ Live has no versions, so "GARDEN" and "GARDEN (EXTENDED INTRO)" come in as two s
 
 **Storage:** if versions use the same audio files (same hash), store them once.
 
-**Re-test** on the real project into a TEST library only (read-only on the drive): GARDEN + GARDEN (EXTENDED INTRO) and PROXIMA II + PROXIMA II (EXTENDED INTRO) should be suggested and merged. Report what was suggested and the audio shared.
+**Re-test** on the real project into a TEST library only (read-only on the drive): MEADOW + MEADOW (EXTENDED INTRO) and NORTHWIND II + NORTHWIND II (EXTENDED INTRO) should be suggested and merged. Report what was suggested and the audio shared.
 
 ## 3. Make sections from cues, front and centre
 Today this is only an option in the right panel when a song is selected.

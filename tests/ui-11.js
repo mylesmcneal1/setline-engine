@@ -240,11 +240,11 @@ async function check11() {
     undo(); await frames(1); closeSong(); await wait(100); }
 
   // ================================================================ 10. track names without the song's name
-  { const fake = { name: "GARDEN", seconds: 100, tmap: [{ bar: 1, bpm: 100, sig: [4, 4] }], secs: [{ name: "Intro", type: "intro", start: 1, bars: 12 }, { name: "Verse", type: "verse", start: 9, bars: 8 }], clicks: [], cues: [],
-      tracks: [{ name: "GARDEN / 60 Kick", kind: "audio", col: "#fff", file: null, clips: [] }, { name: "GARDEN - Bass DI", kind: "audio", col: "#fff", file: null, clips: [] }, { name: "Pads", kind: "audio", col: "#fff", file: null, clips: [] }] };
+  { const fake = { name: "MEADOW", seconds: 100, tmap: [{ bar: 1, bpm: 100, sig: [4, 4] }], secs: [{ name: "Intro", type: "intro", start: 1, bars: 12 }, { name: "Verse", type: "verse", start: 9, bars: 8 }], clicks: [], cues: [],
+      tracks: [{ name: "MEADOW / 60 Kick", kind: "audio", col: "#fff", file: null, clips: [] }, { name: "MEADOW - Bass DI", kind: "audio", col: "#fff", file: null, clips: [] }, { name: "Pads", kind: "audio", col: "#fff", file: null, clips: [] }] };
     const r = SLAble.song(fake);
-    ok(r.so.tracks.join() === "60 Kick,Bass DI,Pads", "an import drops “GARDEN / ” and “GARDEN - ”: " + r.so.tracks.join());
-    ok(r.so.tfull && r.so.tfull["60 Kick"] === "GARDEN / 60 Kick", "the full name stays (for the tooltip)");
+    ok(r.so.tracks.join() === "60 Kick,Bass DI,Pads", "an import drops “MEADOW / ” and “MEADOW - ”: " + r.so.tracks.join());
+    ok(r.so.tfull && r.so.tfull["60 Kick"] === "MEADOW / 60 Kick", "the full name stays (for the tooltip)");
     ok(r.rows.map((x) => x.name).join() === "60 Kick,Bass DI,Pads", "…and the import preview shows the short names");
     ok(r.so.secs[0].start + r.so.secs[0].bars === r.so.secs[1].start, "an import's overlapping sections come out straight");
     // an existing song: cleaned once, with undo

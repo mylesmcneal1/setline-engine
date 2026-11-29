@@ -46,15 +46,15 @@ async function check14() {
     len.value = "2:7x"; len.dispatchEvent(new Event("input")); ok(len.classList.contains("bad"), "a length that isn't a time is marked");
     [...pop().querySelectorAll(".bk14pre button")].find((b) => b.textContent === "2:00").click(); ok(len.value === "2:00" && !len.classList.contains("bad"), "a preset sets the length");
     len.value = "1:15"; len.dispatchEvent(new Event("input"));
-    q("#bk14note").value = "Brett: baritone, capo off";
+    q("#bk14note").value = "Sam: baritone, capo off";
     q('.bk14seg [data-r="start"]').click(); ok(q('.bk14seg [data-r="start"]').classList.contains("on"), "When the time runs out: Start next song");
     key("Enter", {}, q("#bk14note")); await frames(2);
     const nb = LB().find((b) => b.label === "Swap to baritone");
-    ok(!SL14B.isOpen() && nb && nb.len === 75 && nb.note === "Brett: baritone, capo off" && nb.runout === "start" && nb.after === setOrder[1], "↩ saves: " + JSON.stringify(nb));
+    ok(!SL14B.isOpen() && nb && nb.len === 75 && nb.note === "Sam: baritone, capo off" && nb.runout === "start" && nb.after === setOrder[1], "↩ saves: " + JSON.stringify(nb));
     ok(nb && SLBreaks.selected() === nb.id && brow(nb.id) && brow(nb.id).classList.contains("on"), "the new break is selected in the setlist");
     // the remote screens, Perform and printing
     const doc = bandShow(), ent = doc.setlist.order.find((o) => o.id === setOrder[1]);
-    ok(doc.setlist.breaks.some((b) => b.label === "Swap to baritone" && b.note === "Brett: baritone, capo off" && b.len === 75) && ent && ent.brk && ent.brk[0].wait === false, "the remote screens get the break (label, length, note, auto start)");
+    ok(doc.setlist.breaks.some((b) => b.label === "Swap to baritone" && b.note === "Sam: baritone, capo off" && b.len === 75) && ent && ent.brk && ent.brk[0].wait === false, "the remote screens get the break (label, length, note, auto start)");
     ok(setlistRows(curSetObj()).some((r) => r && r.brk && r.label === "Swap to baritone" && r.len === "1:15"), "the printed setlist has it");
     ok(/Swap to baritone/.test(perfSetlist(S(setOrder[0]))), "Perform's setlist has it");
     undo(); await frames(2); ok(!LB().some((b) => b.label === "Swap to baritone"), "undo removes the new break in one step"); redo(); await frames(2);
@@ -69,9 +69,9 @@ async function check14() {
     SLBreaks.select(b1.id); await frames(1); const eb = SLMenus.flat().find((x) => x.id === "editBreak");
     ok(eb && !eb.dis, "Setlist › Edit break… is on with a break selected"); SLMenus.run("editBreak"); await frames(2);
     ok(SL14B.isOpen() && /Edit break/.test(q(".bk14t").textContent), "Setlist › Edit break… opens the popup");
-    q("#bk14note").value = "Nick: capo 2"; q(".bk14ok").click(); await frames(2);
-    ok(B1().note === "Nick: capo 2" && bandShow().setlist.breaks.some((b) => b.note === "Nick: capo 2"), "Save changes the break (and the remote screens see it)");
-    undo(); await frames(1); ok(B1().note !== "Nick: capo 2", "undo puts the note back"); redo(); await frames(1);
+    q("#bk14note").value = "Alex: capo 2"; q(".bk14ok").click(); await frames(2);
+    ok(B1().note === "Alex: capo 2" && bandShow().setlist.breaks.some((b) => b.note === "Alex: capo 2"), "Save changes the break (and the remote screens see it)");
+    undo(); await frames(1); ok(B1().note !== "Alex: capo 2", "undo puts the note back"); redo(); await frames(1);
     // right-click › Edit…
     brow(b1.id).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: R(brow(b1.id)).left + 20, clientY: R(brow(b1.id)).top + 6 })); await frames(2);
     const ed = [...document.querySelectorAll(".xm.ctx .it")].find((x) => /^Edit…/.test(x.textContent.trim()));
@@ -90,14 +90,14 @@ async function check14() {
   { const s = S(setOrder[0]); const keep = JSON.stringify({ tracks: s.tracks, midiCfg: s.midiCfg, midi: s.midi });
     const add = (t, cfg, evs) => { if (!s.tracks.includes(t)) s.tracks.push(t); s.midiCfg[t] = { early: "0", ...cfg }; s.midi[t] = evs; (s.secMap || (s.secMap = {}))[t] = {}; };
     s.tracks.filter((t) => isMidiTrack(s, t)).forEach((t) => { s.midi[t] = []; });
-    add("Brett", { port: "QC", ch: 1, dev: "qc" }, [SLMod.presetEvent("qc", 129, 0, { bar: 1, beat: 1 }), SLMod.sceneEvent("qc", {}, 3, { bar: 1, beat: 1 }), SLMod.sceneEvent("qc", {}, 5, { bar: 9, beat: 1 })]);
-    add("Nick", { port: "AXE", ch: 2, dev: "axe" }, [SLMod.presetEvent("axe", 414, 0, { bar: 1, beat: 1 }), SLMod.sceneEvent("axe", {}, 0, { bar: 1, beat: 1 }), SLMod.presetEvent("axe", 20, 0, { bar: 17, beat: 1 })]);
+    add("Sam", { port: "QC", ch: 1, dev: "qc" }, [SLMod.presetEvent("qc", 129, 0, { bar: 1, beat: 1 }), SLMod.sceneEvent("qc", {}, 3, { bar: 1, beat: 1 }), SLMod.sceneEvent("qc", {}, 5, { bar: 9, beat: 1 })]);
+    add("Alex", { port: "AXE", ch: 2, dev: "axe" }, [SLMod.presetEvent("axe", 414, 0, { bar: 1, beat: 1 }), SLMod.sceneEvent("axe", {}, 0, { bar: 1, beat: 1 }), SLMod.presetEvent("axe", 20, 0, { bar: 17, beat: 1 })]);
     add("Lightkey", { port: "LK", ch: 16 }, [{ kind: "pc", pc: 4, bar: 1, beat: 1 }, { kind: "cc", cc: 7, val: 90, bar: 1, beat: 1 }, { kind: "cc", cc: 7, val: 100, bar: 1, beat: 3 }, { kind: "pc", pc: 9, bar: 5, beat: 1 }]);
     buildBars(s); refresh(); await frames(2);
     const p = SL14S.plan(), D = (t) => p.devs.find((d) => d.track === t) || {}, J = (x) => JSON.stringify(x);
     ok(p.song === s, "Sync MIDI plans for the setlist's first song");
-    ok(J(D("Brett").msgs) === J([[0xb0, 0, 1], [0xb0, 32, 0], [0xc0, 0], [0xb0, 43, 3]]) && D("Brett").what === "Preset 17A" && /^D/.test(D("Brett").badge.text), "Quad Cortex: CC0 1, CC32 0, PC 0 (preset 17A), CC43 3 (scene D): " + J(D("Brett").msgs));
-    ok(J(D("Nick").msgs) === J([[0xb1, 0, 3], [0xc1, 30], [0xb1, 34, 0]]) && D("Nick").what === "Preset 414" && /1/.test(D("Nick").badge.text), "Axe-Fx III on ch 2: CC0 3, PC 30 (preset 414), CC34 0 (scene 1): " + J(D("Nick").msgs));
+    ok(J(D("Sam").msgs) === J([[0xb0, 0, 1], [0xb0, 32, 0], [0xc0, 0], [0xb0, 43, 3]]) && D("Sam").what === "Preset 17A" && /^D/.test(D("Sam").badge.text), "Quad Cortex: CC0 1, CC32 0, PC 0 (preset 17A), CC43 3 (scene D): " + J(D("Sam").msgs));
+    ok(J(D("Alex").msgs) === J([[0xb1, 0, 3], [0xc1, 30], [0xb1, 34, 0]]) && D("Alex").what === "Preset 414" && /1/.test(D("Alex").badge.text), "Axe-Fx III on ch 2: CC0 3, PC 30 (preset 414), CC34 0 (scene 1): " + J(D("Alex").msgs));
     ok(J(D("Lightkey").msgs) === J([[0xcf, 4], [0xbf, 7, 100]]) && D("Lightkey").what === "Program 4", "generic on ch 16: PC 4, then CC 7 at its last bar-1 value (100); later changes aren't sent: " + J(D("Lightkey").msgs));
     ok(p.clock.bpm === s.tmap[0].bpm, "the clock: the song's tempo at bar 1 (" + p.clock.bpm + ")");
     ok(J(SLPage.syncMsgs()) === J(p.devs.filter((d) => d.msgs.length).map((d) => ({ port: d.port, msgs: d.msgs }))) && SLPage.syncBpm() === p.clock.bpm, "the app's pedal fast path is armed with the same messages and tempo");
@@ -119,7 +119,7 @@ async function check14() {
     await SLPage.band.syncMidi(); await wait(30); ok(__sync14last.song === s.id, "the remote screen's Sync MIDI sends the first song");
     // hover: the preview
     btn.dispatchEvent(new MouseEvent("mouseenter")); await wait(450); const pv = SL14S.previewEl();
-    ok(pv && /Sync MIDI to the first song/.test(pv.textContent) && /Brett · Quad Cortex/.test(pv.textContent) && /Preset 17A/.test(pv.textContent) && /MIDI clock/.test(pv.textContent) && /position bar 1/.test(pv.textContent), "hovering shows what each device gets");
+    ok(pv && /Sync MIDI to the first song/.test(pv.textContent) && /Sam · Quad Cortex/.test(pv.textContent) && /Preset 17A/.test(pv.textContent) && /MIDI clock/.test(pv.textContent) && /position bar 1/.test(pv.textContent), "hovering shows what each device gets");
     if (pv) { const pr = R(pv); ok(pr.right <= innerWidth && pr.bottom <= innerHeight && pr.left >= 0, "the preview fits in the window"); }
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Alt", altKey: true })); await frames(1);
     ok(SL14S.previewEl() && /selected song/.test(SL14S.previewEl().textContent), "holding ⌥ previews the selected song");

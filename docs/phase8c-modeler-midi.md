@@ -46,7 +46,7 @@ UI:
 - scenes numbered **1–8**
 
 ## 4. The lane (both profiles)
-- **A thin preset bar on top:** "Preset 17A · Glasshouse Rig" or "Preset 414 · Seneca Lead". The preset is sent once at the bar's start, and the song can change preset mid-song.
+- **A thin preset bar on top:** "Preset 17A · Glasshouse Rig" or "Preset 414 · Marlow Lead". The preset is sent once at the bar's start, and the song can change preset mid-song.
 - **Coloured scene blocks below**, each showing the letter/number + name ("C · Lead" / "3 · Lead").
 - **Footswitch presses** as small ticks (QC).
 - **Fully drag and drop:**
