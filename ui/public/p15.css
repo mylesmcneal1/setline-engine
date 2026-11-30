@@ -89,7 +89,8 @@
 .kc15lock { display: flex; justify-content: center; color: #7d838e; }
 .kc13r .ibtn[data-a="rs"] { justify-self: center; }
 .kc13n b { margin: 0; }
-.kc13 .si13h > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* audit 001 §11: the subtitle on its own line under the title, in full (it was squeezed to "Mac and …" by the buttons) */
+.kc13 .si13h { row-gap: 2px; } .kc13 .si13h > span { flex: 1 0 100%; order: 9; min-width: 0; white-space: normal; } .kc13 .si13h > button.kc13p { margin-left: auto; }
 
 /* ---------------------------------------------------------------- §8 the import review: several rows at once */
 .abtable tr[data-row] { cursor: default; }

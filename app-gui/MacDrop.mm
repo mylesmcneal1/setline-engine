@@ -9,7 +9,13 @@ namespace setline::gui {
 
 static void stopDrops(NSView* v)
 {
-    if ([v isKindOfClass:[WKWebView class]]) [v unregisterDraggedTypes];
+    if ([v isKindOfClass:[WKWebView class]])
+    {
+        [v unregisterDraggedTypes];
+        // antislop audit 001 §3: Tab reaches every control (buttons, links, switches), as in Safari with ⌥Tab, whatever
+        // System Settings › Keyboard › Keyboard navigation says. Without it Tab only visits text fields and lists.
+        ((WKWebView*) v).configuration.preferences.tabFocusesLinks = YES;
+    }
     for (NSView* sub in [v subviews]) stopDrops(sub);
 }
 

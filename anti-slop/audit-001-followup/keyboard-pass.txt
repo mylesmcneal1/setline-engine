@@ -1,0 +1,453 @@
+WebKit 27.2
+moving focus with Tab
+ok   keys Tab · Show (cards)
+      56 stops, 43 visible controls, areas: top bar → setlist → toolbar → other → timeline
+        1. [top bar] button#tglL “(no text)” ring
+        2. [top bar] a.on “Show” ring
+        3. [top bar] a “Perform” ring
+        4. [top bar] a “Remote” ring
+        5. [top bar] button#srch10 “⌕Search…Ctrl+K” ring
+        6. [top bar] button#syncBtn “Sync MIDI” ring
+        7. [top bar] button#statusChip “No audio deviceNo output · choose” ring
+        8. [top bar] button#gearBtn “⚙” ring
+        9. [setlist] button#setSel “Full show▾” ring
+       10. [setlist] button#selSet9 “Select songs in the setlist” ring
+       11. [setlist] button#closeL “«” ring
+       12. [setlist] div.song.ix10 “⋮⋮1Neon Rivers3:45⋯” ring
+       13. [setlist] button.more10 “Song options” ring
+       14. [setlist] button.tr.segue “↘ Segue” ring
+       15. [setlist] div.song.on “⋮⋮2GlasshouseWith intro ◆ ▾3:26⋯” ring
+       16. [setlist] button.vn.vsw11 “With intro ◆ ▾” ring
+       17. [setlist] button.more10 “Song options” ring
+       18. [setlist] div.song.ix10 “⋮⋮3Low Tide3:18⋯” ring
+       19. [setlist] button.more10 “Song options” ring
+       20. [setlist] button.tr.auto “⏵ Auto-next 4 s” ring
+       21. [setlist] div.song.ix10 “⋮⋮4Satellites2:46⋯” ring
+       22. [setlist] button.more10 “Song options” ring
+       23. [setlist] button.tr.segue “↘ Segue” ring
+       24. [setlist] div.song.ix10 “⋮⋮5Copper Sun2:50⋯” ring
+       25. [setlist] button.more10 “Song options” ring
+       26. [setlist] button#addSong9 “＋ Song” ring
+       27. [setlist] button#addBreak9 “＋ Break” ring
+       28. [toolbar] button.on “Cards” ring
+       29. [toolbar] button “Folders” ring
+       30. [toolbar] button.on “Songs” ring
+       31. [toolbar] button “Setlists” ring
+       32. [toolbar] button “All 8” ring
+       33. [toolbar] button “Not in this set 3” ring
+       34. [toolbar] input#q9 “Search songs” ring
+       35. [toolbar] button#selMode “Select songs (tick several)” ring
+       36. [toolbar] button#newSong “＋ Song” ring
+       37. [other] button “Rename” ring
+       38. [other] button “Colour” ring
+       39. [other] button “Versions ▾” ring
+       40. [other] button “Add track ▾” ring
+       41. [timeline] div.card9.ix10 “Copper Sun” ring
+       42. [timeline] button.more10 “Song options” ring
+       43. [timeline] div.card9.cur “Glasshouse” ring
+       44. [timeline] button.more10 “Song options” ring
+       45. [timeline] div.card9.ix10 “Low Tide” ring
+       46. [timeline] button.more10 “Song options” ring
+       47. [timeline] div.card9.ix10 “Neon Rivers” ring
+       48. [timeline] button.more10 “Song options” ring
+       49. [timeline] div.card9.ix10 “Paper Kings” ring
+       50. [timeline] button.more10 “Song options” ring
+       51. [timeline] div.card9.ix10 “Satellites” ring
+       52. [timeline] button.more10 “Song options” ring
+       53. [timeline] div.card9.ix10 “Soundcheck loop” ring
+       54. [timeline] button.more10 “Song options” ring
+       55. [timeline] div.card9.ix10 “Undertow (alt intro)” ring
+       56. [timeline] button.more10 “Song options” ring
+ok   keys Tab · Show (Folders)
+      157 stops, 85 visible controls, areas: top bar → setlist → toolbar → timeline
+        1. [top bar] button#tglL “(no text)” ring
+        2. [top bar] a.on “Show” ring
+        3. [top bar] a “Perform” ring
+        4. [top bar] a “Remote” ring
+        5. [top bar] button#srch10 “⌕Search…Ctrl+K” ring
+        6. [top bar] button#syncBtn “Sync MIDI” ring
+        7. [top bar] button#statusChip “No audio deviceNo output · choose” ring
+        8. [top bar] button#gearBtn “⚙” ring
+        9. [setlist] button#setSel “Full show▾” ring
+       10. [setlist] button#selSet9 “Select songs in the setlist” ring
+       11. [setlist] button#closeL “«” ring
+       12. [setlist] div.song.ix10 “⋮⋮1Neon Rivers3:45⋯” ring
+       13. [setlist] button.more10 “Song options” ring
+       14. [setlist] button.tr.segue “↘ Segue” ring
+       15. [setlist] div.song.on “⋮⋮2GlasshouseWith intro ◆ ▾3:26⋯” ring
+       16. [setlist] button.vn.vsw11 “With intro ◆ ▾” ring
+       17. [setlist] button.more10 “Song options” ring
+       18. [setlist] div.song.ix10 “⋮⋮3Low Tide3:18⋯” ring
+       19. [setlist] button.more10 “Song options” ring
+       20. [setlist] button.tr.auto “⏵ Auto-next 4 s” ring
+       21. [setlist] div.song.ix10 “⋮⋮4Satellites2:46⋯” ring
+       22. [setlist] button.more10 “Song options” ring
+       23. [setlist] button.tr.segue “↘ Segue” ring
+       24. [setlist] div.song.ix10 “⋮⋮5Copper Sun2:50⋯” ring
+       25. [setlist] button.more10 “Song options” ring
+       26. [setlist] button#addSong9 “＋ Song” ring
+       27. [setlist] button#addBreak9 “＋ Break” ring
+       28. [toolbar] button “Cards” ring
+       29. [toolbar] button.on “Folders” ring
+       30. [toolbar] button.on “Songs” ring
+       31. [toolbar] button “Setlists” ring
+       32. [toolbar] button#undoB “Undo Ctrl+Z” ring
+       33. [toolbar] button#redoB “Redo Ctrl+Shift+Z” ring
+       34. [toolbar] button#snapB “Snap to the grid (on). Hold Ctrl+ ” ring
+       35. [toolbar] button#gridBtn “Auto (bar) ▾” ring
+       36. [toolbar] button#collapse9 “Collapse all” ring
+       37. [toolbar] input#q9 “Search songs” ring
+       38. [toolbar] button#selMode “Select songs (tick several)” ring
+       39. [toolbar] button#newTrackB “＋ Track” ring
+       40. [toolbar] button#newSong “＋ Song” ring
+       41. [timeline] div.r9h.fh “⋮⋮› 1Neon Rivers 128 BPM · 4/4 · 3” ring
+       42. [timeline] button.tr13r “Restart” ring
+       43. [timeline] button.tr13p “Play” ring
+       44. [timeline] button.r9x.more10 “Song options” ring
+       45. [timeline] div.r9h.fh “⋮⋮› 2Glasshouse 92 BPM · 4/4 · 3:2” ring
+       46. [timeline] button.tr13r “Restart” ring
+       47. [timeline] button.tr13p “Play” ring
+       48. [timeline] button.r9x.more10 “Song options” ring
+       49. [timeline] button.vadd “＋ Version” ring
+       50. [timeline] div.vr.on “Album default3:26⋯” ring
+       51. [timeline] button.more11 “Version options” ring
+       52. [timeline] div.vr.ix11 “With intro ◆3:26⋯” ring
+       53. [timeline] button.more11 “Version options” ring
+       54. [timeline] div.vr.ix11 “Festival cut2:21⋯” ring
+       55. [timeline] button.more11 “Version options” ring
+       56. [timeline] button “Fit tracks to window” ring
+       57. [timeline] button “Fit all” ring
+       58. [timeline] button “Track height” ring
+       59. [timeline] button.msig9 “Time signature 4/4 at bar 1” ring
+       60. [timeline] button.msig9 “Time signature 7/8 at bar 25” ring
+       61. [timeline] button.msig9 “Time signature 4/4 at bar 27” ring
+       62. [timeline] button.lhadd “＋” ring
+       63. [timeline] button.more10 “Section options” ring
+       64. [timeline] button.more10 “Section options” ring
+       65. [timeline] button.more10 “Section options” ring
+       66. [timeline] button.more10 “Section options” ring
+       67. [timeline] button.more10 “Section options” ring
+       68. [timeline] button.more10 “Section options” ring
+       69. [timeline] div.lh.t9 “⋮⋮ Click Out 1 ▾ MS ⋯” ring
+       70. [timeline] button.ctab “Colour of Click” ring
+       71. [timeline] button.tico.ck12 “Click on or off” ring
+       72. [timeline] button.ochip “Out 1 ▾” ring
+       73. [timeline] button.mb “M” ring
+       74. [timeline] button.sb “S” ring
+       75. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       76. [timeline] button.more10 “Track options” ring
+       77. [timeline] div.lh.t9 “⋮⋮ Cues Out 2 ▾ MS ⋯” ring
+       78. [timeline] button.ctab “Colour of Cues” ring
+       79. [timeline] button.ochip “Out 2 ▾” ring
+       80. [timeline] button.mb “M” ring
+       81. [timeline] button.sb “S” ring
+       82. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       83. [timeline] button.more10 “Track options” ring
+       84. [timeline] div.lh.t9 “⋮⋮ Drums Out 3–4 ▾ MS ⋯” ring
+       85. [timeline] button.ctab “Colour of Drums” ring
+       86. [timeline] button.ochip “Out 3–4 ▾” ring
+       87. [timeline] button.mb “M” ring
+       88. [timeline] button.sb “S” ring
+       89. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       90. [timeline] button.more10 “Track options” ring
+       91. [timeline] div.lh.t9 “⋮⋮ Bass Out 5 ▾ MS ⋯” ring
+       92. [timeline] button.ctab “Colour of Bass” ring
+       93. [timeline] button.ochip “Out 5 ▾” ring
+       94. [timeline] button.mb “M” ring
+       95. [timeline] button.sb “S” ring
+       96. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       97. [timeline] button.more10 “Track options” ring
+       98. [timeline] div.lh.t9 “⋮⋮ Keys Out 7–8 ▾ MS ⋯” ring
+       99. [timeline] button.ctab “Colour of Keys” ring
+      100. [timeline] button.ochip “Out 7–8 ▾” ring
+      101. [timeline] button.mb “M” ring
+      102. [timeline] button.sb “S” ring
+      103. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      104. [timeline] button.more10 “Track options” ring
+      105. [timeline] div.lh.t9 “⋮⋮ Guitars Out 1–2 ▾ MS ⋯” ring
+      106. [timeline] button.ctab “Colour of Guitars” ring
+      107. [timeline] button.ochip “Out 1–2 ▾” ring
+      108. [timeline] button.mb “M” ring
+      109. [timeline] button.sb “S” ring
+      110. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      111. [timeline] button.more10 “Track options” ring
+      112. [timeline] div.lh.t9 “⋮⋮ Strings Out 1–2 ▾ MS ⋯” ring
+      113. [timeline] button.ctab “Colour of Strings” ring
+      114. [timeline] button.ochip “Out 1–2 ▾” ring
+      115. [timeline] button.mb “M” ring
+      116. [timeline] button.sb “S” ring
+      117. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      118. [timeline] button.more10 “Track options” ring
+      119. [timeline] div.lh.t9 “⋮⋮ Guitar rig USB MIDI · Ch 1 ▾ M ” ring
+      120. [timeline] button.ctab “Colour of Guitar rig” ring
+      121. [timeline] button.ochip “USB MIDI · Ch 1 ▾” ring
+      122. [timeline] button.mb “M” ring
+      123. [timeline] button.more10 “Track options” ring
+      124. [timeline] button.hm12.midi “Level meter: clear the clip light” ring
+      125. [timeline] div.lh.t9 “⋮⋮ Lights loopMIDI · Ch 16 ▾ M ⋯” ring
+      126. [timeline] button.ctab “Colour of Lights” ring
+      127. [timeline] button.ochip “loopMIDI · Ch 16 ▾” ring
+      128. [timeline] button.mb “M” ring
+      129. [timeline] button.more10 “Track options” ring
+      130. [timeline] button.hm12.midi “Level meter: clear the clip light” ring
+      131. [timeline] button.btn.addT “＋ Audio track” ring
+      132. [timeline] button.btn.addT “＋ Click track” ring
+      133. [timeline] button.btn.addT “＋ MIDI track” ring
+      134. [timeline] div.r9h.fh “⋮⋮› 3Low Tide 76 BPM · 6/8 · 3:18 ” ring
+      135. [timeline] button.tr13r “Restart” ring
+      136. [timeline] button.tr13p “Play” ring
+      137. [timeline] button.r9x.more10 “Song options” ring
+      138. [timeline] div.r9h.fh “⋮⋮› 4Satellites 140 BPM · 4/4 · 2:” ring
+      139. [timeline] button.tr13r “Restart” ring
+      140. [timeline] button.tr13p “Play” ring
+      141. [timeline] button.r9x.more10 “Song options” ring
+      142. [timeline] div.r9h.fh “⋮⋮› 5Copper Sun 110 BPM · 4/4 · 2:” ring
+      143. [timeline] button.tr13r “Restart” ring
+      144. [timeline] button.tr13p “Play” ring
+      145. [timeline] button.r9x.more10 “Song options” ring
+      146. [timeline] div.r9h.fh “⋮⋮› Paper Kings 100 BPM · 4/4 · 3:” ring
+      147. [timeline] button.tr13r “Restart” ring
+      148. [timeline] button.tr13p “Play” ring
+      149. [timeline] button.r9x.more10 “Song options” ring
+      150. [timeline] div.r9h.fh “⋮⋮› Soundcheck loop 120 BPM · 4/4 ” ring
+      151. [timeline] button.tr13r “Restart” ring
+      152. [timeline] button.tr13p “Play” ring
+      153. [timeline] button.r9x.more10 “Song options” ring
+      154. [timeline] div.r9h.fh “⋮⋮› Undertow (alt intro) 72 BPM · ” ring
+      155. [timeline] button.tr13r “Restart” ring
+      156. [timeline] button.tr13p “Play” ring
+      157. [timeline] button.r9x.more10 “Song options” ring
+ok   keys Tab · Song editor
+      146 stops, 90 visible controls, areas: top bar → setlist → toolbar → song header → other → timeline
+        1. [top bar] button#tglL “(no text)” ring
+        2. [top bar] a.on “Show” ring
+        3. [top bar] a “Perform” ring
+        4. [top bar] a “Remote” ring
+        5. [top bar] button#srch10 “⌕Search…Ctrl+K” ring
+        6. [top bar] button#syncBtn “Sync MIDI” ring
+        7. [top bar] button#statusChip “No audio deviceNo output · choose” ring
+        8. [top bar] button#gearBtn “⚙” ring
+        9. [setlist] button#setSel “Full show▾” ring
+       10. [setlist] button#selSet9 “Select songs in the setlist” ring
+       11. [setlist] button#closeL “«” ring
+       12. [setlist] div.song.ix10 “⋮⋮1Neon Rivers3:45⋯” ring
+       13. [setlist] button.more10 “Song options” ring
+       14. [setlist] button.tr.segue “↘ Segue” ring
+       15. [setlist] div.song.on “⋮⋮2GlasshouseWith intro ◆ ▾3:26⋯” ring
+       16. [setlist] button.vn.vsw11 “With intro ◆ ▾” ring
+       17. [setlist] button.more10 “Song options” ring
+       18. [setlist] div.song.ix10 “⋮⋮3Low Tide3:18⋯” ring
+       19. [setlist] button.more10 “Song options” ring
+       20. [setlist] button.tr.auto “⏵ Auto-next 4 s” ring
+       21. [setlist] div.song.ix10 “⋮⋮4Satellites2:46⋯” ring
+       22. [setlist] button.more10 “Song options” ring
+       23. [setlist] button.tr.segue “↘ Segue” ring
+       24. [setlist] div.song.ix10 “⋮⋮5Copper Sun2:50⋯” ring
+       25. [setlist] button.more10 “Song options” ring
+       26. [setlist] button#addSong9 “＋ Song” ring
+       27. [setlist] button#addBreak9 “＋ Break” ring
+       28. [toolbar] button “Cards” ring
+       29. [toolbar] button.on “Folders” ring
+       30. [toolbar] button#undoB “Undo Ctrl+Z” ring
+       31. [toolbar] button#redoB “Redo Ctrl+Shift+Z” ring
+       32. [toolbar] button#snapB “Snap to the grid (on). Hold Ctrl+ ” ring
+       33. [toolbar] button#gridBtn “Auto (bar) ▾” ring
+       34. [toolbar] button#newTrackB “＋ Track” ring
+       35. [toolbar] button#newSong “＋ Song” ring
+       36. [song header] button#hBack “← Folders esc” ring
+       37. [song header] button.tr13r “Restart” ring
+       38. [song header] button.tr13p “Play” ring
+       39. [song header] button.xs.vsel “Version: Album” ring
+       40. [song header] button#hPrev “‹” ring
+       41. [song header] button#hPlay “▶ Play from top” ring
+       42. [song header] button#hNext “›” ring
+       43. [song header] button “Song” ring
+       44. [song header] button “32 bars” ring
+       45. [song header] button “8 bars” ring
+       46. [song header] button “Section” ring
+       47. [song header] button#zo9 “−” ring
+       48. [song header] input#zs9 “Zoom” ring
+       49. [song header] button#zi9 “+” ring
+       50. [song header] button#zf9 “Fit” ring
+       51. [song header] button “Intro” ring
+       52. [song header] button “Verse 1” ring
+       53. [song header] button “T” ring
+       54. [song header] button “Chorus 1” ring
+       55. [song header] button “Verse 2” ring
+       56. [song header] button “Chorus 2” ring
+       57. [song header] button “Outro (rit.)” ring
+       58. [other] button “Rename” ring
+       59. [other] button “Colour” ring
+       60. [other] button “Versions ▾” ring
+       61. [other] button “Add track ▾” ring
+       62. [timeline] button.vadd “＋ Version” ring
+       63. [timeline] div.vr.on “Album default3:26⋯” ring
+       64. [timeline] button.more11 “Version options” ring
+       65. [timeline] div.vr.ix11 “With intro ◆3:26⋯” ring
+       66. [timeline] button.more11 “Version options” ring
+       67. [timeline] div.vr.ix11 “Festival cut2:21⋯” ring
+       68. [timeline] button.more11 “Version options” ring
+       69. [timeline] button “Fit tracks to window” ring
+       70. [timeline] button “Fit all” ring
+       71. [timeline] button “Track height” ring
+       72. [timeline] button.msig9 “Time signature 4/4 at bar 1” ring
+       73. [timeline] button.msig9 “Time signature 7/8 at bar 25” ring
+       74. [timeline] button.msig9 “Time signature 4/4 at bar 27” ring
+       75. [timeline] button.lhadd “＋” ring
+       76. [timeline] button.more10 “Section options” ring
+       77. [timeline] button.more10 “Section options” ring
+       78. [timeline] button.more10 “Section options” ring
+       79. [timeline] button.more10 “Section options” ring
+       80. [timeline] button.more10 “Section options” ring
+       81. [timeline] button.more10 “Section options” ring
+       82. [timeline] div.lh.t9 “⋮⋮ Click Out 1 ▾ MS ⋯” ring
+       83. [timeline] button.ctab “Colour of Click” ring
+       84. [timeline] button.tico.ck12 “Click on or off” ring
+       85. [timeline] button.ochip “Out 1 ▾” ring
+       86. [timeline] button.mb “M” ring
+       87. [timeline] button.sb “S” ring
+       88. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       89. [timeline] button.more10 “Track options” ring
+       90. [timeline] div.lh.t9 “⋮⋮ Cues Out 2 ▾ MS ⋯” ring
+       91. [timeline] button.ctab “Colour of Cues” ring
+       92. [timeline] button.ochip “Out 2 ▾” ring
+       93. [timeline] button.mb “M” ring
+       94. [timeline] button.sb “S” ring
+       95. [timeline] button.hm12 “Level meter: clear the clip light” ring
+       96. [timeline] button.more10 “Track options” ring
+       97. [timeline] div.lh.t9 “⋮⋮ Drums Out 3–4 ▾ MS ⋯” ring
+       98. [timeline] button.ctab “Colour of Drums” ring
+       99. [timeline] button.ochip “Out 3–4 ▾” ring
+      100. [timeline] button.mb “M” ring
+      101. [timeline] button.sb “S” ring
+      102. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      103. [timeline] button.more10 “Track options” ring
+      104. [timeline] div.lh.t9 “⋮⋮ Bass Out 5 ▾ MS ⋯” ring
+      105. [timeline] button.ctab “Colour of Bass” ring
+      106. [timeline] button.ochip “Out 5 ▾” ring
+      107. [timeline] button.mb “M” ring
+      108. [timeline] button.sb “S” ring
+      109. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      110. [timeline] button.more10 “Track options” ring
+      111. [timeline] div.lh.t9 “⋮⋮ Keys Out 7–8 ▾ MS ⋯” ring
+      112. [timeline] button.ctab “Colour of Keys” ring
+      113. [timeline] button.ochip “Out 7–8 ▾” ring
+      114. [timeline] button.mb “M” ring
+      115. [timeline] button.sb “S” ring
+      116. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      117. [timeline] button.more10 “Track options” ring
+      118. [timeline] div.lh.t9 “⋮⋮ Guitars Out 1–2 ▾ MS ⋯” ring
+      119. [timeline] button.ctab “Colour of Guitars” ring
+      120. [timeline] button.ochip “Out 1–2 ▾” ring
+      121. [timeline] button.mb “M” ring
+      122. [timeline] button.sb “S” ring
+      123. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      124. [timeline] button.more10 “Track options” ring
+      125. [timeline] div.lh.t9 “⋮⋮ Strings Out 1–2 ▾ MS ⋯” ring
+      126. [timeline] button.ctab “Colour of Strings” ring
+      127. [timeline] button.ochip “Out 1–2 ▾” ring
+      128. [timeline] button.mb “M” ring
+      129. [timeline] button.sb “S” ring
+      130. [timeline] button.hm12 “Level meter: clear the clip light” ring
+      131. [timeline] button.more10 “Track options” ring
+      132. [timeline] div.lh.t9 “⋮⋮ Guitar rig USB MIDI · Ch 1 ▾ M ” ring
+      133. [timeline] button.ctab “Colour of Guitar rig” ring
+      134. [timeline] button.ochip “USB MIDI · Ch 1 ▾” ring
+      135. [timeline] button.mb “M” ring
+      136. [timeline] button.more10 “Track options” ring
+      137. [timeline] button.hm12.midi “Level meter: clear the clip light” ring
+      138. [timeline] div.lh.t9 “⋮⋮ Lights loopMIDI · Ch 16 ▾ M ⋯” ring
+      139. [timeline] button.ctab “Colour of Lights” ring
+      140. [timeline] button.ochip “loopMIDI · Ch 16 ▾” ring
+      141. [timeline] button.mb “M” ring
+      142. [timeline] button.more10 “Track options” ring
+      143. [timeline] button.hm12.midi “Level meter: clear the clip light” ring
+      144. [timeline] button.btn.addT “＋ Audio track” ring
+      145. [timeline] button.btn.addT “＋ Click track” ring
+      146. [timeline] button.btn.addT “＋ MIDI track” ring
+ok   keys Tab · Perform
+      32 stops, 32 visible controls, areas: top bar → perform → perform setlist → perform controls
+        1. [top bar] button#tglL “Setlist [” ring
+        2. [top bar] a “Show” ring
+        3. [top bar] a.on “Perform” ring
+        4. [top bar] a “Remote” ring
+        5. [top bar] button#srch10 “⌕Search…Ctrl+K” ring
+        6. [top bar] button#syncBtn “Sync MIDI” ring
+        7. [top bar] button#pfSetBtn “Full show ▾” ring
+        8. [top bar] button#lockBtn “Lock” ring
+        9. [top bar] button#statusChip “No audio deviceNo output · choose” ring
+       10. [top bar] button#gearBtn “⚙” ring
+       11. [perform] button “Verse 116 bars · Clean” ring
+       12. [perform] button “Tn2” ring
+       13. [perform] button “Chorus 114 bars · Lead” ring
+       14. [perform] button “Verse 216 bars · Clean” ring
+       15. [perform] button “Chorus 212 bars · Lead” ring
+       16. [perform] button “Outro (rit.)12 bars · Clean” ring
+       17. [perform setlist] div.it “1Neon RiversAlbum3:45” ring
+       18. [perform setlist] div.it.sel “2GlasshouseWith intro‹›3:26” ring
+       19. [perform setlist] button “‹” ring
+       20. [perform setlist] button “›” ring
+       21. [perform setlist] div.it “3Low TideAlbum3:18” ring
+       22. [perform setlist] div.it “4SatellitesAlbum2:46” ring
+       23. [perform setlist] div.it “5Copper SunAlbum2:50” ring
+       24. [perform controls] button#pfPrev “Previous song P” ring
+       25. [perform controls] button#pfPlay “Play” ring
+       26. [perform controls] button#pfNext “Next song N” ring
+       27. [perform controls] button#pfExit “Exit loop” ring
+       28. [perform controls] button#pfVamp “Vamp” ring
+       29. [perform controls] button#pfClick “Click” ring
+       30. [perform controls] button.on “Next bar” ring
+       31. [perform controls] button “Section end” ring
+       32. [perform controls] button “Now” ring
+ok   keys Tab · Remote
+      14 stops, 14 visible controls, areas: top bar → remote left → remote canvas
+        1. [top bar] button#tglL “Screens and widgets [” ring
+        2. [top bar] a “Show” ring
+        3. [top bar] a “Perform” ring
+        4. [top bar] a.on “Remote” ring
+        5. [top bar] button#srch10 “⌕Search…Ctrl+K” ring
+        6. [top bar] button#syncBtn “Sync MIDI” ring
+        7. [top bar] button#statusChip “No audio deviceNo output · choose” ring
+        8. [top bar] button#gearBtn “⚙” ring
+        9. [remote left] button.on “Screens” ring
+       10. [remote left] button#bAdd “＋” ring
+       11. [remote left] input#bNet “name (just a label)” ring
+       12. [remote left] button#bFields “Edit song fields…” ring
+       13. [remote left] button#bTable “Table…” ring
+       14. [remote canvas] button#bAdd2 “＋ Add a screen” ring
+ok   keys Tab · Settings › Audio
+      18 stops, 18 visible controls, areas: settings close → settings nav → settings body
+        1. [settings close] button#setClose “Close Settings” ring
+        2. [settings nav] button.on “Audio” ring
+        3. [settings nav] button “Outputs” ring
+        4. [settings nav] button “MIDI” ring
+        5. [settings nav] button “Controls” ring
+        6. [settings nav] button “Backup rig” ring
+        7. [settings nav] button “Voices” ring
+        8. [settings nav] button “Remote” ring
+        9. [settings nav] button “General” ring
+       10. [settings nav] button “Appearance” ring
+       11. [settings nav] button “Diagnostics” ring
+       12. [settings body] button#stSpk “Use this computer’s speakers” ring
+       13. [settings body] button#stLook “Look again” ring
+       14. [settings body] button.xs “Off (show outputs)” ring
+       15. [settings body] button.xs “Everything (folded to stereo)” ring
+       16. [settings body] button#stLclick “The click while you listen on this” ring
+       17. [settings body] button#stLcues “The spoken cues while you listen o” ring
+       18. [settings body] button#stLmidi “Send MIDI to your gear while you l” ring
+ok   keys Enter and Space
+      Enter on the Perform tab opens Perform (and doesn't play): {"pf":true,"playing":false}
+      Space on the Show tab opens Show (and doesn't play): {"pf":false,"playing":false}
+      Space on Settings opens it
+      Settings › Audio › Click switch: aria-checked true → true (no audio engine in the test page: it may not change)
+      Escape closes Settings
+      Enter on a setlist song selects it: {"sel":"neon","playing":false}
+      after a click on a button, Space plays
+ok   keys Escape
+      Escape closes Settings
+      Escape closes New song
+      Escape closes Key Commands
+      Escape closes Song menu (right-click)
+      Escape closes After menu (Enter on a transition)
+      Escape closes Confirm (delete setlist)
+UI KEYS OK

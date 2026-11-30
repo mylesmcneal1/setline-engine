@@ -286,7 +286,7 @@
   // every header gets a meter slot (MIDI too: the activity light); the outputs pill gets its meter
   function decorate() {
     sc.querySelectorAll(".row.trk > .lh:not(.m12)").forEach((lh) => {
-      lh.classList.add("m12"); const old = lh.querySelector(".hm"); const slot = document.createElement("span"); slot.className = "hm12"; slot.title = "Level (a red top: it clipped; click to clear)";
+      lh.classList.add("m12"); const old = lh.querySelector(".hm"); const slot = document.createElement("button"); slot.type = "button"; slot.className = "hm12"; slot.title = "Level (a red top: it clipped; click to clear)"; slot.setAttribute("aria-label", "Level meter: clear the clip light");
       const s = songOf(lh.dataset.song); if (s && isMidiTrack(s, lh.dataset.track)) { slot.classList.add("midi"); slot.title = "MIDI activity"; }
       if (old) old.replaceWith(slot); else lh.appendChild(slot);
     });
@@ -364,9 +364,9 @@
   topBar();
   const LCD = window.lcd;
   window.lcd = function () { const r = LCD.apply(this, arguments); try { updateTop(); } catch (e) {} return r; };
-  setInterval(() => { if (!busy()) try { updateTop(); } catch (e) {} }, 400);
+  setInterval(() => { if (!busy()) try { updateTop(); fitTop(); } catch (e) {} }, 400); /* (audit 001 §11: refit as the names change) */
   // narrow: the small caption goes first, then "next: …" (song names truncate cleanly)
-  function fitTop() { const el = $("tb12"); if (!el) return; el.classList.remove("n1", "n2"); const over = () => document.querySelector(".top").scrollWidth > document.querySelector(".top").clientWidth + 1; if (over()) el.classList.add("n1"); if (over()) el.classList.add("n2"); }
+  function fitTop() { const el = $("tb12"); if (!el) return; el.classList.remove("n1", "n2", "n3"); const over = () => document.querySelector(".top").scrollWidth > document.querySelector(".top").clientWidth + 1 || el.scrollWidth > el.clientWidth + 1; /* audit 001 §9: Perform's bar has Setlist and Lock too: the panel itself may run short */ if (over()) el.classList.add("n1"); if (over()) el.classList.add("n2"); if (over()) el.classList.add("n3"); }
   addEventListener("resize", fitTop); setTimeout(fitTop, 300); setInterval(fitTop, 3000);
 
   // ================================================================ conventions: ⇥ to the next name, type-ahead, S, Z

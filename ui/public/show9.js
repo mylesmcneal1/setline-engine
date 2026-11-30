@@ -65,7 +65,7 @@
     if (sp) sp.insertAdjacentHTML("afterbegin", `<div class="chips9" id="cardFilt"><button data-f="all"></button><button data-f="out"></button></div>
       <label class="sw9" id="oneOpenL" title="Opening a song closes the others"><input type="checkbox" id="oneOpen"><i></i><span>One song open at a time</span></label>
       <button class="btn line c9" id="collapse9" title="Collapse all  ⌥⌘←"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 2.5 8 6l4-3.5M4 13.5 8 10l4 3.5"/></svg><span>Collapse all</span></button>
-      <span class="q9"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="q9" type="search" placeholder="Search songs, BPM…" spellcheck="false" aria-label="Search songs"></span>
+      <span class="q9"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input id="q9" type="search" placeholder="Search songs" title="Search songs by name, BPM or key" spellcheck="false" aria-label="Search songs"></span>
       <button class="ib2 sel9b" id="selMode" title="Select songs (tick several)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="2" y="2.5" width="4" height="4" rx="1"/><path d="M8.5 4.5H14M8.5 11.5H14"/><rect x="2" y="9.5" width="4" height="4" rx="1"/><path d="m2.8 11.5 1 1 1.6-2"/></svg></button>`);
     $("viewTog").querySelectorAll("button").forEach((b) => b.onclick = () => setView(b.dataset.v));
     $("cardTabs").querySelectorAll("button").forEach((b) => b.onclick = () => { S9.tab = b.dataset.t; draw(); });

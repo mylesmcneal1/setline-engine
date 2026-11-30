@@ -34,6 +34,7 @@ body.calm #note10 { transition: none; }
 .row.trk.sz-mini > .lh .more10 { top: 0; height: 16px; }
 .secs .sec .more10 { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); height: 16px; min-width: 18px; font-size: 11px; padding: 0 3px; background: rgba(0, 0, 0, .35); color: #fff; }
 .r9h .grip10 { left: -1px; }
+.row.trk > .lh .grip10 { left: 6px; } /* audit 001 §3: beside the colour tab (a button now), not over it */
 #songs > .song:focus-visible, #songs > .brk9:focus-visible { outline: 2px solid var(--accent, #f5a524); outline-offset: -2px; }
 
 /* 4. the selection bar */

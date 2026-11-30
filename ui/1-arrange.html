@@ -8,7 +8,7 @@
 <style>
   :root{
     --bg:#0b0c0e; --s1:#111317; --s2:#171a1f; --s3:#1e2228; --hair:#22262d;
-    --text:#e9ebef; --muted:#8a909b; --faint:#555b66;
+    --text:#e9ebef; --muted:#8a909b; --faint:#8a909b;
     --accent:#f5a524; --green:#3ddc84; --red:#ff5468; --blue:#5aa9ff; --cyan:#45c8d6;
     --s-intro:#6b7cff; --s-verse:#22c3a6; --s-pre:#a46bff; --s-chorus:#f5a524; --s-bridge:#ff5fa2; --s-outro:#7d8696; --s-turn:#45c8d6;
     --mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --code: "JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -86,7 +86,7 @@
   .verlist .vr{display:flex;align-items:center;gap:6px;padding:3px 0} .verlist .vr input{flex:1;min-width:0;font-size:12px;padding:3px 6px;background:transparent;border-color:transparent} .verlist .vr input:hover,.verlist .vr input:focus{border-color:var(--hair);background:var(--bg)}
   .verlist .vr .dot2{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--faint);cursor:pointer;flex:none} .verlist .vr.on .dot2{border-color:var(--cyan);background:radial-gradient(var(--cyan) 45%,transparent 50%)}
   .song .m{grid-column:2/4;color:var(--faint);font-size:11px;font-family:var(--mono)}
-  .tr{display:flex;align-items:center;gap:6px;height:16px;padding-left:38px;font-size:10px;color:var(--faint);cursor:pointer;user-select:none}
+  .tr{display:flex;align-items:center;gap:6px;height:16px;padding-left:38px;font-size:10px;color:var(--faint);cursor:pointer;user-select:none;width:100%;text-align:left}
   .tr:hover{color:var(--muted)}
   .tr i{font-style:normal;width:12px;text-align:center}
   .tr.segue i{color:var(--green)} .tr.stop i{color:var(--red)} .tr.auto i{color:var(--blue)}
@@ -460,12 +460,15 @@
   .crumb{display:flex;align-items:center;gap:6px;min-width:0} .crumb button{font-size:13px;font-weight:650;color:var(--text);padding:4px 6px;margin-left:-6px;border-radius:6px} .crumb.in button{color:var(--muted);font-weight:500} .crumb.in button:hover{color:var(--text);background:#1b1e23}
   .crumb span{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .crumb i{font-style:normal;color:var(--faint);margin-right:8px}
   .hero{display:none} .edit.focused .hero{display:block;position:relative;border-bottom:1px solid #08090b;background:linear-gradient(100deg,#0f1114 0%,#0f1114 45%,#0f1114 75%);background:linear-gradient(100deg,color-mix(in srgb,var(--c) 20%,#0f1114) 0%,color-mix(in srgb,var(--c) 6%,#0f1114) 45%,#0f1114 75%)}
-  .hb{display:flex;align-items:flex-end;gap:20px;padding:14px 20px 12px}
-  .hl{flex:1;min-width:0}
+  /* audit 001 §11: the title row spans the whole header (the play and zoom controls sit below it, beside the details) */
+  .hb{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"back back back" "title title title" "meta hr zb";column-gap:20px;align-items:end;padding:14px 20px 12px}
+  .hb.nar{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"back back" "title title" "meta meta" "hr zb";row-gap:10px} .hb.nar .zb9{justify-self:end}
+  .hl{display:contents} .hb .hback{grid-area:back;justify-self:start} .hb .htitle{grid-area:title} .hb .hmeta{grid-area:meta;min-width:0} .hb .hr{grid-area:hr} .hb .zb9{grid-area:zb}
   .hback{font-size:11.5px;color:var(--muted);padding:3px 8px 3px 6px;margin-left:-6px;border-radius:6px;margin-bottom:6px} .hback:hover{color:var(--text);background:rgba(255,255,255,.06)}
   .htitle{display:flex;align-items:center;gap:12px;min-width:0}
   .htitle h2{font-size:28px;font-weight:750;letter-spacing:-.025em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hnum{font:600 13px var(--code);color:var(--c);background:transparent;background:color-mix(in srgb,var(--c) 18%,transparent);padding:4px 7px;border-radius:6px}
+  .htitle .xs.vsel::before{content:"Version ";color:var(--muted);font-weight:500}
   .htitle .xs.vsel{font-size:12px;padding:3px 9px;margin:4px 0 0;border-radius:7px;background:rgba(255,255,255,.07);color:var(--text)} .htitle .xs.vsel.multi{color:var(--cyan);background:transparent;background:color-mix(in srgb,var(--cyan) 14%,transparent)}
   .hmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:9px;font-size:12px;color:var(--muted)} .hmeta b{color:var(--text);font:600 12.5px var(--code)} .hmeta em{font-style:normal;color:var(--cyan)}
   .hnext b{font:600 12px Inter,sans-serif} .hnext i{font-style:normal;margin-left:4px} .hnext i.segue{color:var(--green)} .hnext i.stop{color:var(--red)} .hnext i.auto{color:var(--blue)}
@@ -474,7 +477,7 @@
   .hplay{height:34px;padding:0 14px;border-radius:9px;background:var(--c);color:#0b0c0e;font-weight:650;font-size:12.5px} .hplay:hover{filter:brightness(1.1)}
   .hsec{position:relative;height:22px;margin:0 20px 12px;border-radius:6px;overflow:hidden;background:#0b0c0e}
   .hsec button{position:absolute;top:0;bottom:0;background:var(--sc);background:color-mix(in srgb,var(--sc) 70%,#0b0c0e);border-right:1.5px solid #0b0c0e;text-align:left;padding:0 6px;overflow:hidden}
-  .hsec button:hover{background:var(--sc)} .hsec button span{font-size:10.5px;font-weight:650;color:#0b0c0e;white-space:nowrap}
+  .hsec button:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)} .hsec button span{display:block;overflow:hidden;font-size:10.5px;font-weight:650;color:#0b0c0e;white-space:nowrap}
   .hph{position:absolute;top:0;bottom:0;width:2px;background:#fff;display:none;box-shadow:0 0 6px rgba(255,255,255,.6);pointer-events:none}
   .scroller.focus .fhead{display:none} .scroller.focus .row.ruler{top:0} .scroller.focus .ph{top:0} .scroller.focus .folder{border-bottom:0}
   .edit.focused ~ .insp .ititle,.edit.focused ~ .insp .isub{display:none} .edit.focused ~ .insp .verlist{margin-top:4px}
@@ -534,7 +537,7 @@
   .lcd .lsong{min-width:110px} .status{flex-shrink:0}
   .insp,.side{min-width:0} .ibody{overflow-x:hidden}
   .tpg input{width:100%;min-width:0}
-  :root{--s1:#101215;--s2:#16191d;--s3:#1d2126;--hair:#1f2328;--line:#15171b;--text:#e8eaee;--muted:#868c97;--faint:#4f555f;--r:7px}
+  :root{--s1:#101215;--s2:#16191d;--s3:#1d2126;--hair:#1f2328;--line:#15171b;--text:#e8eaee;--muted:#868c97;--faint:#868c97;--r:7px}
   body{font-size:13px;letter-spacing:-.003em}
   .top{background:#0d0f12;border-bottom-color:#1a1d22}
   .tabs a{font-size:12.5px;padding:6px 10px} .tabs a.on{background:#1b1e23}
@@ -624,7 +627,7 @@
   /* ======================= set.Line · macOS skin ======================= */
   :root{
     --bg:#161617; --s1:#1e1e20; --s2:#28282b; --s3:#323236; --hair:rgba(255,255,255,.08); --line:rgba(255,255,255,.06);
-    --text:#f5f5f7; --muted:rgba(235,235,245,.6); --faint:rgba(235,235,245,.32);
+    --text:#f5f5f7; --muted:rgba(235,235,245,.6); --faint:rgba(235,235,245,.58);
     --accent:#ff9f0a; --green:#30d158; --red:#ff453a; --blue:#0a84ff; --cyan:#64d2ff;
     --r:8px; --head:296px; --code:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
     --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;
@@ -765,6 +768,11 @@
   button,a,.song,.ps,.sec,.tr,.fh,label{cursor:default}
   img,svg,a{-webkit-user-drag:none}
   :focus:not(:focus-visible){outline:none}
+  /* audit 001 §3: one ring for every control the keyboard reaches. Rules that remove the outline (outline:none / 0)
+     only remove the mouse one; this wins over them. Rows draw it inside their edge. */
+  :focus-visible{outline:2px solid #0a84ff!important;outline-offset:1px}
+  ::placeholder{color:var(--muted);opacity:1} /* audit 001 §1: the browser's own grey is under 4.5:1 here */
+  :is(.song,.card9,.r9h,.set13h,.vr,.row.trk>.lh,.psl .it,.ptl button,#songs>.tr,.rm15area,.ablelist,.scroller):focus-visible{outline-offset:-2px}
   *{transition-duration:0s!important}
   .tb,.btn,.ib2,.tl,.tabs a,.mb,.sb{transition:background-color .08s!important}
   /* toolbar: only what you reach for constantly */
@@ -774,7 +782,7 @@
   /* sidebar: one line per song */
   .song{display:grid;grid-template-columns:22px 1fr auto;align-items:center;row-gap:4px;padding:6px 10px}
   .song .m{display:none} .song .vrow{grid-column:2/4}
-  .tr{height:16px;padding-left:32px;font-size:10.5px;color:var(--faint);opacity:.75}
+  .tr{height:16px;padding-left:32px;font-size:10.5px;color:var(--faint)}
   .tr i{font-size:10px} .tr:not(:hover){color:var(--faint)}
   .tr.stop{opacity:.0} .tr.stop:hover{opacity:.75}
   /* lane headers */
@@ -883,6 +891,10 @@
   .tog{width:32px;height:19px;border-radius:10px;background:var(--green,#30d158);position:relative;flex:none}
   .tog::after{content:"";position:absolute;right:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff}
   .tog.off{background:#48484e} .tog.off::after{right:auto;left:2px}
+  .semp{background:var(--s2);border:1px solid var(--hair);border-radius:10px;padding:14px 16px;margin:10px 0 14px}
+  .semp b{display:block;font-size:13.5px;font-weight:650;color:var(--text)} .semp p{margin-top:4px;color:var(--muted);font-size:12.5px;line-height:1.45}
+  .sempb{display:flex;gap:8px;margin-top:12px}
+  .togs{display:flex;gap:16px;align-items:center} .togl{display:inline-flex;align-items:center;gap:7px} .togl label{color:var(--text);font-size:12.5px;cursor:default}
   .rsl{display:flex;align-items:center;gap:8px;flex:1;max-width:170px} .rsl b{font:500 11px var(--code,monospace);color:var(--muted);min-width:44px;text-align:right}
   .rnote{color:var(--muted);font-size:11.5px;line-height:1.5;margin:6px 0}
   .racts{display:flex;gap:6px;margin:8px 0 2px}
@@ -943,8 +955,8 @@
   .ptl{position:relative;display:flex;gap:3px;height:clamp(58px,5.4vw,110px);margin-top:16px}
   .ptl button{border-radius:7px;position:relative;overflow:hidden;padding:7px 8px;color:#111;font-weight:700;font-size:clamp(11px,.85vw,17px);white-space:nowrap;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;min-width:0;background:var(--sc)}
   .ptl button span{overflow:hidden;text-overflow:ellipsis;display:block}
-  .ptl button small{display:block;font-weight:600;font-size:.82em;opacity:.75;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
-  .ptl button.past{opacity:.35} .ptl button.px{cursor:default;background:repeating-linear-gradient(135deg,#3a3a40 0 6px,#2e2e33 6px 12px);color:#c9c9cf}
+  .ptl button small{display:block;font-weight:600;font-size:.82em;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+  .ptl button.past{background:linear-gradient(rgba(18,18,20,.7),rgba(18,18,20,.7)),var(--sc);color:#e6e6eb}.ptl button.px{cursor:default;background:repeating-linear-gradient(135deg,#3a3a40 0 6px,#2e2e33 6px 12px);color:#c9c9cf}
   .ptl button.cur{outline:3px solid #fff;outline-offset:-3px}
   .ptl button.queued{outline:3px dashed #fff;outline-offset:-3px;animation:pblink .5s steps(2,start) infinite}
   @keyframes pblink{to{filter:brightness(1.5)}}
@@ -1091,7 +1103,11 @@
   .tico .svgi{width:14px;height:14px;vertical-align:-2px}
   .rigstat[hidden],.bandstat[hidden],.mididot[hidden]{display:none!important}
   body.pf .lcd .lsong{display:none}  /* Perform shows the song big already */
-  body.pf #tglL,body.pf #tglR{display:none}
+  body.pf #tglR,body.bd #tglR{display:none}
+  .top>.brand,.top>#tglL,.top>#tglR,.top>.tabs{flex:none} /* never squeezed: they sit at the same x on every page */
+  /* audit 001 §9: the sidebar button stays put on every page; on Perform it shows / hides the setlist, on Remote the screens */
+  body.pf.pf-nosl .perf{grid-template-columns:minmax(0,1fr)} body.pf.pf-nosl .perf .psl{display:none}
+  body.bd.bd-nol .bandv{grid-template-columns:minmax(0,1fr) 284px} body.bd.bd-nol .bandv .bl{display:none}
   .segm button{white-space:nowrap;padding-left:8px!important;padding-right:8px!important}
   .cfa{flex-wrap:wrap;gap:8px} .cfa .btn{white-space:nowrap;min-width:0!important;padding:0 14px;width:auto}
   .cfbox.about{width:min(480px,94vw)}
@@ -1111,7 +1127,7 @@
     body.narrow.r-closed .insp{transform:translateX(102%);box-shadow:none}
   body.calm *,body.calm *::before,body.calm *::after{transition:none!important;animation:none!important}
   .bempty{max-width:380px;margin:12vh auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.5} .bempty b{display:block;color:var(--text);font-size:17px;margin:10px 0 6px} .bempty .bei{width:44px;height:44px;margin:0 auto;border-radius:12px;background:#22262d;display:grid;place-items:center;color:var(--text)} .bempty .bei .svgi{width:20px;height:20px} .bempty .btn{margin-top:14px}
-  .br.dim{opacity:.45;pointer-events:none}
+  .br.dim{pointer-events:none} .br.dim :is(input,select,button){opacity:.45}
   .kv.stack{display:block} .kv.stack>label{display:block;margin:0 0 5px} .kv.stack+.endhint{margin-left:0;padding-left:0} .seg3 button{white-space:nowrap;padding-left:6px;padding-right:6px} .endhint{white-space:normal}
   .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0} .bgrid .btn{white-space:nowrap;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis;min-width:0;height:28px}
   .rdet>summary{white-space:nowrap}
@@ -1167,10 +1183,10 @@
   <button class="ibtn on" id="tglL" title="Setlist  [ "><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M6 2.5v11"/></svg></button>
   <button class="ibtn on" id="tglR" title="Side panel  ]"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M10 2.5v11"/></svg></button>
   <div class="filebar"><button class="fbtn" id="fileBtn" title="New, Open, Open Recent, Save, Save As, Close">File ▾</button></div>
-  <nav class="tabs">
-    <a class="on" href="#show" data-tab="show">Show</a>
-    <a href="#perform" data-tab="perform" title="The song playing, what’s next, live jumps and loops">Perform</a>
-    <a href="#band" data-tab="band" title="The remote screens: what each phone and tablet shows and may do">Remote</a>
+  <nav class="tabs" role="tablist" aria-label="Pages">
+    <a class="on" href="#show" data-tab="show" role="tab" tabindex="0" aria-selected="true">Show</a>
+    <a href="#perform" data-tab="perform" role="tab" tabindex="0" aria-selected="false" title="The song playing, what’s next, live jumps and loops">Perform</a>
+    <a href="#band" data-tab="band" role="tab" tabindex="0" aria-selected="false" title="The remote screens: what each phone and tablet shows and may do">Remote</a>
   </nav>
   <div class="transport">
     <button class="tb" id="prevSong" title="Previous song"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3h1.6v10H3zM13 3v10L5.5 8z"/></svg></button>
@@ -1194,7 +1210,7 @@
 </header>
 
 <div class="rigbanner" id="rigBanner" hidden><b>PRIMARY LOST, backup is live</b><span id="rigBannerT"></span></div>
-<div class="main">
+<main class="main">
   <!-- SETLIST -->
   <aside class="side">
     <div class="phead">
@@ -1233,10 +1249,10 @@
     <div class="phead"><h2 id="inspTitle">Song</h2><div class="sp"><button class="ibtn" id="closeR" title="Hide  ]">»</button></div></div>
     <div class="ibody" id="insp"></div>
   </aside>
-</div>
+</main>
 
-<section class="perf" id="perf"></section>
-<section class="bandv" id="bandV"></section>
+<section class="perf" id="perf" role="main" aria-label="Perform"></section>
+<section class="bandv" id="bandV" role="main" aria-label="Remote screens"></section>
 
 <div class="modalbg" id="modal"><div class="modal nsong" role="dialog" aria-label="New song">
   <header><span>New Song</span><button class="xbtn" id="mClose" title="Close  Esc"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></button></header>
@@ -1263,6 +1279,18 @@
 
 <script>
 let PXS = 5, TH = 50, tool = 'pointer', loopOn = false;
+// audit 001 §1: dark or white text on a coloured block, whichever reads better (WCAG contrast) on its painted colour
+function inkFor(css){ let m=String(css).match(/^rgba?\(([^)]+)\)/), c; if(m) c=m[1].split(/[\s,\/]+/).map(parseFloat); else if((m=String(css).match(/^color\(srgb ([^)]+)\)/))) c=m[1].split(/[\s\/]+/).map(v=>parseFloat(v)*255); if(!c) return '#0b0c0e';
+  const f=v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }, L=0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); return (L+0.05)/0.0545>1.05/(L+0.05)?'#0b0c0e':'#fff'; }
+// audit 001 §11: a section name too long for its block gets shorter instead of "T…": Turn → Tn, Verse 2 → V2, then V
+const SEC_ABBR={intro:'In',verse:'V',chorus:'Ch','pre-chorus':'Pre',prechorus:'Pre',pre:'Pre',bridge:'Br',outro:'Out',turn:'Tn',turnaround:'Tn',breakdown:'Bd',instrumental:'Inst',interlude:'Int',solo:'Solo',tag:'Tag',vamp:'Vmp',hook:'Hk',drop:'Dr',build:'Bld','count-in':'CI',ending:'End',refrain:'Ref',coda:'Cd'};
+function secShort(name){ const m=String(name).replace(/\s*\(.*?\)\s*/g,' ').trim().match(/^(.*?)\s*(\d+)?$/)||[], w=(m[1]||'').trim(), n=m[2]||'', k=w.toLowerCase(), words=w.split(/\s+/).filter(Boolean);
+  const ab=SEC_ABBR[k]||SEC_ABBR[(words[0]||'').toLowerCase()]||(words.length>1?words.map(x=>x[0].toUpperCase()).join('').slice(0,3):w.length<=3?w:w[0].toUpperCase()+((w.slice(1).match(/[bcdfghjklmnpqrstvwxyz]/gi)||[]).pop()||'')); return [ab+n, (w[0]||'').toUpperCase()+n]; }
+// tries each text in turn until it fits its box (no ellipsis needed); the last one stays if nothing fits
+function fitText(el,steps){ for(const t of steps){ el.textContent=t; if(el.scrollWidth<=el.clientWidth+0.5) return; } }
+function fitSecBlocks(root){ if(!root) return; root.querySelectorAll('button').forEach(b=>{ const s=b.querySelector(':scope>span'), m=b.querySelector(':scope>small');
+  if(s){ const full=s.dataset.full||(s.dataset.full=s.textContent), pre=full.startsWith('◆ ')?'◆ ':'', nm=full.slice(pre.length), [a,i]=secShort(nm); fitText(s,[full,pre+a,a,i,'']); }
+  if(m){ const full=m.dataset.full||(m.dataset.full=m.textContent), bars=(full.match(/^\d+/)||[''])[0]; fitText(m,[full,full.replace(/\s*·.*$/,''),bars,'']); } }); }
 const SEC_C = {intro:'var(--s-intro)',verse:'var(--s-verse)',pre:'var(--s-pre)',chorus:'var(--s-chorus)',bridge:'var(--s-bridge)',outro:'var(--s-outro)',turn:'var(--s-turn)','count-in':'#ff9f0a'};
 const cssVar = v => getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim();
 const $ = id => document.getElementById(id);
@@ -1588,10 +1616,24 @@ function renderSetHead(){ const h=$('setHead'); if(!h) return; const c=curSetObj
 function renameSet(){ const c=curSetObj(); if(!$('setSel')) renderSetHead(); const el=document.querySelector('#setSel span'); if(!el) return;
   renameAt(el,c.name,v=>{ const old=c.name; snap(); c.name=v; renderSetHead(); refresh(); toast(`Renamed the setlist “${old}” to “${v}”`,undo); },{row:'#setHead',maxRight:innerWidth-8}); }
 function ctxMenu(e,items){ document.querySelectorAll('.xm.ctx').forEach(x=>x.remove()); const m=document.createElement('div'); m.className='xm ctx';
+  // audit 001 §3: a menu opened from the keyboard (Enter / Space: a click with no pointer) opens under its control
+  const kbEl=e&&e.type==='click'&&e.detail===0&&!e.clientX&&!e.clientY?(e.currentTarget&&e.currentTarget.getBoundingClientRect?e.currentTarget:e.target):null;
+  if(kbEl&&kbEl.getBoundingClientRect){ const r=kbEl.getBoundingClientRect(); e={clientX:r.left,clientY:r.bottom+2,target:e.target,preventDefault(){},stopPropagation(){}}; }
   items.forEach(it=>{ if(it==='-'){ m.insertAdjacentHTML('beforeend','<div class="sep"></div>'); return; } if(it.cap){ const c=document.createElement('div'); c.className='cap'; c.textContent=it.cap; m.appendChild(c); return; } const d=document.createElement('div'); d.className='it'+(it.danger?' danger':'')+(it.dis?' dis':''); d.innerHTML=`<i>${iconOf(it.icon)}</i><span></span>${it.key?'<kbd></kbd>':''}`; d.querySelector(':scope>span').textContent=it.label; if(it.cur) d.classList.add('cur'); if(it.key) d.querySelector('kbd').textContent=it.key;
     if(!it.dis) d.onclick=ev=>{ ev.stopPropagation(); m.remove(); it.act(); }; m.appendChild(d); });
   document.body.appendChild(m); m.style.left=Math.min(innerWidth-m.offsetWidth-8,e.clientX)+'px'; m.style.top=Math.min(innerHeight-m.offsetHeight-8,e.clientY)+'px';
-  m.addEventListener('pointerdown',ev=>ev.stopPropagation()); setTimeout(()=>document.addEventListener('pointerdown',function off(){ m.remove(); document.removeEventListener('pointerdown',off); }),0); }
+  m.addEventListener('pointerdown',ev=>ev.stopPropagation()); setTimeout(()=>document.addEventListener('pointerdown',function off(){ m.remove(); document.removeEventListener('pointerdown',off); }),0);
+  // audit 001 §3: the keyboard: ↑ ↓ move, Enter / Space choose, Escape closes (focus goes back where it was)
+  const from=document.activeElement, its=()=>[...m.querySelectorAll('.it:not(.dis)')];
+  m.setAttribute('role','menu'); m.querySelectorAll('.it').forEach(d=>{ d.setAttribute('role','menuitem'); d.tabIndex=-1; if(d.classList.contains('dis')) d.setAttribute('aria-disabled','true'); });
+  const back=()=>{ if(from&&from.focus&&document.contains(from)) from.focus(); };
+  m.addEventListener('keydown',ev=>{ const L=its(), i=L.indexOf(document.activeElement);
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ ev.preventDefault(); ev.stopPropagation(); const n=L.length; if(n) L[(i<0?(ev.key==='ArrowDown'?0:n-1):(i+(ev.key==='ArrowDown'?1:n-1))%n)].focus(); }
+    else if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); ev.stopPropagation(); if(i>=0){ L[i].click(); back(); } }
+    else if(ev.key==='Escape'||ev.key==='Tab'){ ev.preventDefault(); ev.stopPropagation(); m.remove(); back(); } });
+  if(KBD||kbEl){ const L=its(); if(L.length) L[0].focus(); else m.tabIndex=-1, m.focus(); } }
+// Escape closes a context menu even when focus stayed on the page (it was opened with the mouse)
+addEventListener('keydown',e=>{ if(e.key!=='Escape') return; const m=document.querySelector('.xm.ctx'); if(!m||m.contains(document.activeElement)) return; e.preventDefault(); e.stopImmediatePropagation(); m.remove(); },true);
 function songMenu(e,id,where){ if(songSel.size>1&&songSel.has(id)){ const ids=[...songSel], n=ids.length, inSet=ids.filter(x=>setOrder.includes(x));
     ctxMenu(e,[...(inSet.length?[{label:'Remove '+(inSet.length===n?n+' songs':inSet.length)+' from this setlist',icon:'−',act:()=>removeFromSet(ids)}]:[]),
       ...(inSet.length<n?[{label:'Add '+(n-inSet.length)+' to '+curSetObj().name,icon:'＋',act:()=>{ snap(); ids.forEach(x=>{ if(!setOrder.includes(x)) setOrder.push(x); }); songSel.clear(); refresh(); }}]:[]),
@@ -1740,7 +1782,7 @@ function renderSetlist(){
     // a song with 2+ versions is a stack of cards: the front card says which version this set plays (‹ › or the wheel flips it)
     const vs=versOf(s), ev=entryVer(s), many=vs.length>1, vi=vs.indexOf(ev), xtra=!ev.custom&&verParts(s,ev).some(p=>p.extra);
     el.insertAdjacentHTML('beforeend',`<div class="song ${s.id===selId?'on':''} ${many?'stk':''}" data-id="${s.id}"><span class="n">${i+1}</span><span class="sbar" style="background:${s.col||'#5a5a62'}"></span><span class="t"><span class="nm11">${esc(s.name)}</span>${many?`<span class="vrow11"><button class="vn vsw11" data-id="${s.id}" title="Version this setlist plays (click to choose)  ⌥[ ⌥]"><span class="vsn11">${esc(ev.name)}</span>${xtra?' ◆':''} ▾</button><span class="vlen11">${fmt(verLen(s,ev))}</span><span class="dots" aria-label="${vs.length} versions">${vs.map((_,j)=>`<i class="${j===vi?'on':''}"></i>`).join('')}</span></span>`:''}</span>${many?'':`<span class="d">${fmt(verLen(s,ev))}</span>`}</div>`);
-    const al=afterLabel(afterOf(s)); if(al&&i<setOrder.length-1) el.insertAdjacentHTML('beforeend',`<div class="tr ${afterOf(s).mode}" data-id="${s.id}" title="After this song (right-click the song to change)">${al}</div>`);
+    const al=afterLabel(afterOf(s)); if(al&&i<setOrder.length-1) el.insertAdjacentHTML('beforeend',`<button type="button" class="tr ${afterOf(s).mode}" data-id="${s.id}" title="After this song: click to change">${al}</button>`);
   });
   el.querySelectorAll('.song.stk').forEach(row=>{ const s=songs.find(x=>x.id===row.dataset.id); const flip=d=>{ flipVer(s,d); row.classList.remove('fl','fr'); };
     row.onwheel=e=>{ e.preventDefault(); const now=performance.now(); if(now-(row._w||0)<220) return; row._w=now; flipVer(s,e.deltaY>0||e.deltaX>0?1:-1); }; });
@@ -1813,7 +1855,7 @@ const altSelect=(s,t)=>`<select class="asel" data-song="${s.id}" data-track="${e
 function wireAltSelects(root){ root.querySelectorAll('select.asel').forEach(sel=>{ ['pointerdown','click','mousedown'].forEach(ev=>sel.addEventListener(ev,e=>e.stopPropagation()));
   sel.onchange=()=>{ const s=songs.find(x=>x.id===sel.dataset.song), t=sel.dataset.track, v=sel.value; if(v==='__dup'||v==='__new'){ newAlt(s,t,v==='__dup'); ed.settings=true; openMidi(s.id,t); setTimeout(()=>{ const i=document.getElementById('altName'); if(i){ i.focus(); i.select(); } },60); return; }
     useAlt(s,t,v); refresh(); }; }); }
-const verSelect=(s,cls='')=>`<select class="vsel ${versOf(s).length>1?'multi':''} ${cls}" data-song="${s.id}" title="Song version">${versOf(s).map(v=>`<option value="${v.id}" ${v.id===s.ver?'selected':''}>${esc(v.name)}</option>`).join('')}<option disabled>──────</option><option value="__new">＋ New version (copy)</option><option value="__manage">Manage versions…</option></select>`;
+const verSelect=(s,cls='')=>`<select class="vsel ${versOf(s).length>1?'multi':''} ${cls}" data-song="${s.id}" title="Version: which arrangement of this song plays (also new and manage versions)" aria-label="Version">${versOf(s).map(v=>`<option value="${v.id}" ${v.id===s.ver?'selected':''}>${esc(v.name)}</option>`).join('')}<option disabled>──────</option><option value="__new">＋ New version (copy)</option><option value="__manage">Manage versions…</option></select>`;
 function wireVerSelects(root){ root.querySelectorAll('select.vsel').forEach(sel=>{ ['pointerdown','click','mousedown'].forEach(ev=>sel.addEventListener(ev,e=>e.stopPropagation())); sel.ondragstart=e=>e.preventDefault();
   sel.onchange=()=>{ const s=songs.find(x=>x.id===sel.dataset.song), v=sel.value;
     if(v==='__new'){ newVer(s); selId=s.id; open.add(s.id); refresh(); setTimeout(()=>{ const i=document.querySelector('.verlist .vr.on input'); if(i){ i.focus(); i.select(); } },50); return; }
@@ -1823,6 +1865,9 @@ const focusSong=()=>songs.find(x=>x.id===focusId)||null;
 function openSong(id){ focusId=id; selSec=null; if(typeof selClip!=='undefined') selClip=null; if(typeof closeTpop==='function') closeTpop(); select(id,false); renderFolders(); $('scroller').scrollTop=0; $('scroller').scrollLeft=0; }
 function closeSong(){ focusId=null; if(typeof closeTpop==='function') closeTpop(); renderFolders(); }
 function songOrder(){ return setOrder.length?[...setOrder.map(id=>songs.find(x=>x.id===id)).filter(Boolean),...[...songs].filter(x=>!setOrder.includes(x.id)).sort(byName)]:[...songs].sort(byName); }
+// a narrow header puts the play and zoom controls on their own row, under the details (not squeezing them into a column)
+function heroFit(){ const hb=document.querySelector('#hero .hb'); if(!hb) return; const hr=hb.querySelector('.hr'), zb=hb.querySelector('.zb9'); hb.classList.toggle('nar',hb.clientWidth-40-(hr?hr.offsetWidth:0)-(zb?zb.offsetWidth:0)-40<300); }
+let heroQ=0; if(window.ResizeObserver) new ResizeObserver(()=>{ if(!heroQ) heroQ=requestAnimationFrame(()=>{ heroQ=0; heroFit(); }); }).observe($('hero'));
 function renderHero(){ const h=$('hero'), s=focusSong(); document.querySelector('.edit').classList.toggle('focused',!!s); if(!s){ h.innerHTML=''; return; }
   const L=songOrder(), i=L.indexOf(s), prev=L[i-1], next=L[i+1], si=setOrder.indexOf(s.id), nx=si>=0?songs.find(x=>x.id===setOrder[si+1]):null, ch=s.tmap.length-1;
   const x=bar=>s.bars[bar-1].t/s.len*100;
@@ -1836,7 +1881,7 @@ function renderHero(){ const h=$('hero'), s=focusSong(); document.querySelector(
     <div class="hsec">${s.secPos.map(p=>`<button style="left:${x(p.start)}%;width:${x(p.start+p.bars)-x(p.start)}%;--sc:${SEC_C[p.type]}" data-t="${s.bars[p.start-1].t}" title="${esc(p.name)} · ${p.bars} bars"><span>${esc(p.name)}</span></button>`).join('')}<i class="hph" id="hph"></i></div>`;
   $('hBack').onclick=closeSong; if(prev) $('hPrev').onclick=()=>openSong(prev.id); if(next) $('hNext').onclick=()=>openSong(next.id);
   $('hPlay').onclick=()=>{ locate(s,0); if(!playing) toggle(); };
-  h.querySelectorAll('.hsec button').forEach(b=>b.onclick=()=>locate(s,+b.dataset.t));
+  h.querySelectorAll('.hsec button').forEach(b=>{ b.onclick=()=>locate(s,+b.dataset.t); b.firstElementChild.style.color=inkFor(getComputedStyle(b).backgroundColor); }); fitSecBlocks(h.querySelector('.hsec')); requestAnimationFrame(heroFit);
   wireVerSelects(h); }
 // ---------- click sound (set.Line generates the click; this sets how it sounds) ----------
 const CLICK_SOUNDS={beep:{n:'Classic beep'},wood:{n:'Woodblock'},clave:{n:'Clave'},rim:{n:'Rimshot'},cow:{n:'Cowbell'},hat:{n:'Hi-hat tick'},sine:{n:'Soft sine'},voice:{n:'Spoken “one, two…”'},custom:{n:'Your sample…'}};
@@ -2099,7 +2144,7 @@ const lanePos=()=>`transform:translateX(${-(window.TL9?TL9.hx:0)}px)`;
 // 9e: the Time signature row: 4/4 at bar 1, a badge at every change; the meter in force sticks at the left edge
 function meterRowHTML(s,W){ const all=[{bar:1,sig:sigAt(s,1),grp:(sigEntryAt(s,1)||{}).grp},...meterChanges(s).filter(c=>c.bar>1&&c.bar<=s.total)];
   const tip=c=>`${c.sig.join('/')}${c.grp&&c.grp.length?' ('+c.grp.join('+')+')':''} from bar ${c.bar}: click to change`;
-  return `<div class="row meter9"><div class="lh" data-tip="Click a time signature to change it · double-click or right-click the row to add one">Time signature<span class="lhv mcur9" data-song="${s.id}">${sigAt(s,1).join('/')}</span></div><div class="lane" data-song="${s.id}" style="width:${W}px;${lanePos()}">${all.map(c=>`<b class="msig9" data-bar="${c.bar}" style="left:${s.bars[c.bar-1].t*PXS}px" title="${esc(tip(c))}">${c.sig.join('/')}</b>`).join('')}<b class="mstk9" hidden></b></div></div>`; }
+  return `<div class="row meter9"><div class="lh" data-tip="Click a time signature to change it · double-click or right-click the row to add one">Time signature<span class="lhv mcur9" data-song="${s.id}">${sigAt(s,1).join('/')}</span></div><div class="lane" data-song="${s.id}" style="width:${W}px;${lanePos()}">${all.map(c=>`<button type="button" class="msig9" data-bar="${c.bar}" style="left:${s.bars[c.bar-1].t*PXS}px" title="${esc(tip(c))}" aria-label="Time signature ${c.sig.join('/')} at bar ${c.bar}">${c.sig.join('/')}</button>`).join('')}<b class="mstk9" hidden></b></div></div>`; }
 function wireMeterRows(sc){ sc.querySelectorAll('.meter9 .lane').forEach(l=>{ const s=songs.find(x=>x.id===l.dataset.song); if(!s) return;
   const barAt=e=>{ const t=TX.timeAt(e,l); return s.bars.slice(0,s.total).reduce((a,x)=>Math.abs(x.t-t)<Math.abs(a.t-t)?x:a,s.bars[0]).bar; };
   l.querySelectorAll('.msig9,.mstk9').forEach(m=>{ m.onpointerdown=e=>e.stopPropagation(); m.onclick=e=>{ e.stopPropagation(); openMpop(s,+m.dataset.bar||1,e); }; });
@@ -2148,7 +2193,7 @@ function renderFolders(listIn,into){
       const chip=mid?`${esc(portShort(s.midiCfg[t].port))}${window.MODUI&&MODUI.dev(s,t)?'':` · Ch ${s.midiCfg[t].ch}`}`:(routeOf(s,t)?esc(routeOf(s,t)):'No output');
       const th=trackH(s,t); // 9e: per song / per track (8c: a modeler lane defaults taller)
       h+=`<div class="row trk ${mid?'midi':''} ${off?'muted':''} ${sizeClass(th)}" ${th!==TH?`style="--th:${th}px"`:''}><div class="lh" data-song="${id}" data-track="${dt}"><i class="rsz9" title="Drag to resize · ⌥-drag: every track · double-click: back to the default"></i>
-        <span class="ctab" style="background:${c}" title="Track colour"></span>${mid&&window.MODUI&&MODUI.dev(s,t)?MODUI.badge(s,t):`<span class="tico" style="color:${c}">${TICON[kind]}</span>`}
+        <button type="button" class="ctab" style="background:${c}" title="Track colour" aria-label="Colour of ${dt}"></button>${mid&&window.MODUI&&MODUI.dev(s,t)?MODUI.badge(s,t):(ROLE[t]==='click'?`<button type="button" class="tico" style="color:${c}" aria-label="Click on or off">${TICON[kind]}</button>`:`<span class="tico" style="color:${c}">${TICON[kind]}</span>`)}
         <span class="tn" title="${esc(window.SL11?SL11.fullName(s,t):t)} · double-click to rename"><span class="tnm11">${dt}</span>${mid&&window.MODUI&&MODUI.dev(s,t)?`<small class="modst">${esc(MODUI.devLine(s,t))}<br><em>${esc(MODUI.status(s,t))}</em></small>`:''}</span>
         <button class="ochip ${mid||routeOf(s,t)?'':'no'}" data-song="${id}" data-track="${dt}" title="${mid?'MIDI port and channel':'Output'}">${chip} ▾</button>
         ${mid?'':`<span class="hf" data-song="${id}" data-track="${dt}" style="--p:${fadP(v)}" title="${dbTxt(v)} dB · double-click: 0 dB · Alt-drag: fine"><i></i><u></u></span>`}
@@ -2216,7 +2261,7 @@ function hexA(h,a){ if(h.startsWith('var(')) h=cssVar(h); const n=parseInt(h.rep
 function clip(g,x,w,H,col,label,off){ const top=3,h=H-6,r=6; g.fillStyle=off?'rgba(255,255,255,.04)':hexA(col,.2); g.beginPath(); g.roundRect(x+1,top+.5,w-2,h-1,r); g.fill();
   g.strokeStyle=off?'rgba(255,255,255,.08)':hexA(col,.5); g.lineWidth=1; g.stroke();
   if(H>=40&&label){ g.save(); g.beginPath(); g.roundRect(x+1,top+.5,w-2,h-1,r); g.clip(); g.fillStyle=off?'rgba(255,255,255,.06)':hexA(col,.42); g.fillRect(x,top,w,15); g.restore();
-    g.fillStyle=off?'rgba(235,235,245,.45)':(window.inkOn&&inkOn(col,.42)==='#000'?'rgba(0,0,0,.85)':'rgba(255,255,255,.95)'); g.font='600 10.5px -apple-system, "SF Pro Text", Inter, sans-serif'; g.save(); g.beginPath(); g.rect(x,top,Math.max(0,w-6),15); g.clip(); g.fillText(label,x+8,top+11); g.restore(); return top+16; } return top+2; }
+    g.fillStyle=off?'rgba(235,235,245,.62)':(window.inkOn&&inkOn(col,.42)==='#000'?'rgba(0,0,0,.85)':'rgba(255,255,255,.95)'); g.font='600 10.5px -apple-system, "SF Pro Text", Inter, sans-serif'; g.save(); g.beginPath(); g.rect(x,top,Math.max(0,w-6),15); g.clip(); g.fillText(label,x+8,top+11); g.restore(); return top+16; } return top+2; }
 // Lanes draw only what's on screen: each canvas is as wide as the visible part of its lane and moves with the
 // scroll (translateX), drawing in lane coordinates. A canvas can't be wider than 32,767 px, which a long song
 // passes at deep zoom. lx(): an event's x in lane coordinates.
@@ -2245,7 +2290,7 @@ function drawLane(cv){
     regs.forEach(r=>{ const x0=xOf(r.bar), x1=xOf(r.bar+r.bars); const y0=clip(g,x0,x1-x0,H,c,r.notes.length?'':'Empty',off), y1=H-4, mid=(y0+y1)/2, half=(y1-y0)/2-1;
       r.notes.forEach(n=>{ const bb=s.bars[r.bar+n.b-1]; if(!bb) return; const X=(bb.t+bb.dur*n.st/ckSteps(bb.sig))*PXS; g.fillStyle=off?'#3a3f48':(n.acc?'#f0f2f5':'#8a909b'); const hh=n.acc?half:half*.55; g.fillRect(X,mid-hh,1.5,hh*2); });
       if(isPick('ck',r.id)){ g.strokeStyle='#fff'; g.lineWidth=1.5; g.beginPath(); g.roundRect(x0+.75,3.75,x1-x0-1.5,H-7.5,4); g.stroke(); } });
-    if(!regs.length){ g.fillStyle='#4f555f'; g.font='11px Inter, sans-serif'; g.fillText('Empty. Double-click to add a click clip (or drag one in from another song).',(+cv.dataset.vx||0)+10,H/2+4); } }
+    if(!regs.length){ g.fillStyle='#9a9fa9'; g.font='11px Inter, sans-serif'; g.fillText('Empty. Double-click to add a click clip (or drag one in from another song).',(+cv.dataset.vx||0)+10,H/2+4); } }
   else if(role==='cues'){ g.clearRect(0,0,W,H); const cs=cuesOf(s);
     // 8a / 9e: cues close together go on two rows (one in a short lane) inside the clip, under its title band. A label
     // never runs into the next one or past the clip's end: it's shortened ("Tur…"), or only its tick shows when
@@ -2265,7 +2310,7 @@ function drawLane(cv){
       if(tw<o.full){ while(txt.length>1&&g.measureText(txt+'…').width+14>tw) txt=txt.slice(0,-1); txt+='…'; }
       g.fillStyle=sel?'#e9ebef':'#2a2f37'; g.beginPath(); g.roundRect(X,o.y,tw,o.h,5); g.fill();
       g.fillStyle=sel?'#0b0c0e':'#d9dce1'; g.fillText(txt,X+7,o.y+o.h/2+4); if(recFor(s,c.text)){ g.fillStyle=sel?'#0b0c0e':'#f5a524'; g.beginPath(); g.arc(X+tw-4,o.y+4,2.2,0,7); g.fill(); } });
-    if(!cs.length){ g.fillStyle='#4f555f'; g.font='11px Inter, sans-serif'; g.fillText('No cues. Double-click to add a spoken cue.',(+cv.dataset.vx||0)+10,H/2+4); } }
+    if(!cs.length){ g.fillStyle='#9a9fa9'; g.font='11px Inter, sans-serif'; g.fillText('No cues. Double-click to add a spoken cue.',(+cv.dataset.vx||0)+10,H/2+4); } }
   else if(role==='midi'&&window.MODUI&&MODUI.dev(s,t)){ g.clearRect(0,0,W,H); MODUI.draw(cv,g,s,t,W,H,off,c); } // 8c: a modeler's presets and scenes
   else if(role==='midi'){ g.clearRect(0,0,W,H); const evs=[...(s.midi[t]||[])].sort((a,b)=>evTime(s,a)-evTime(s,b)), regs=regsOf(s,t);
     const chip=(e,X,nx,cy,ch,faint)=>{ let lab=evName(e,s,t); g.font='500 10px Inter, sans-serif'; const room=nx-X-6; let tw=g.measureText(lab).width+10; if(tw>room){ lab=autoLabel(e).replace('Prog ','P'); tw=g.measureText(lab).width+10; }
@@ -2275,7 +2320,7 @@ function drawLane(cv){
       inside.forEach((e,i)=>{ const X=evTime(s,e)*PXS, nx=i<inside.length-1?evTime(s,inside[i+1])*PXS:x1; chip(e,X,nx,y0+1,Math.max(12,y1-y0-2)); });
       if(isPick('mreg',r.id)){ g.strokeStyle='#fff'; g.lineWidth=1.5; g.beginPath(); g.roundRect(x0+.75,3.75,x1-x0-1.5,H-7.5,4); g.stroke(); } });
     evs.filter(e=>!regs.some(r=>e.bar>=r.bar&&e.bar<r.bar+r.bars)).forEach(e=>chip(e,evTime(s,e)*PXS,evTime(s,e)*PXS+80,H/2-8,16,true));
-    if(!regs.length&&!evs.length){ g.fillStyle='#4f555f'; g.font='11px Inter, sans-serif'; g.fillText('Empty. Double-click to add a MIDI clip.',(+cv.dataset.vx||0)+10,H/2+4); }
+    if(!regs.length&&!evs.length){ g.fillStyle='#9a9fa9'; g.font='11px Inter, sans-serif'; g.fillText('Empty. Double-click to add a MIDI clip.',(+cv.dataset.vx||0)+10,H/2+4); }
   } else {
     const e=ROLE_E[role]||.5, base=linOf(gainOf(s,t)), sel=selClip&&selClip.song===s.id&&selClip.track===t, c0=c;
     g.clearRect(0,0,W,H);
@@ -2644,7 +2689,7 @@ function markTrack(){ document.querySelectorAll('.row.trk').forEach(r=>{ const l
 const rcard=(title,body,cls='')=>`<div class="rcard ${cls}"><h3>${title}</h3>${body}</div>`;
 const rrow=(label,ctl,cls='')=>`<div class="rf ${cls}"><span>${label}</span>${ctl}</div>`;
 const segm=(id,opts,cur)=>`<div class="segm" id="${id}">${opts.map(([v,l])=>`<button data-v="${v}" class="${String(v)===String(cur)?'on':''}">${l}</button>`).join('')}</div>`;
-const tog=(id,on,tip='')=>`<button class="tog ${on?'':'off'}" id="${id}" title="${tip}"></button>`;
+const tog=(id,on,tip='')=>`<button class="tog ${on?'':'off'}" id="${id}" title="${tip}" role="switch" aria-checked="${on?'true':'false'}"></button>`;
 const rslider=(id,v,min,max,step,txt)=>`<span class="rsl"><input type="range" class="fad wide" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--p:${((v-min)/(max-min)*100).toFixed(1)}%"><b id="${id}V">${txt}</b></span>`;
 function trackPanel(s){ if(!trackOpen||trackOpen.song!==s.id) return ''; const t=trackOpen.track; if(!s.tracks.includes(t)){ trackOpen=null; clickOpen=false; cueOpen=false; return ''; }
   const k=trackKind(s,t), c=trackCol(s,t), mid=k==='midi';
@@ -3937,6 +3982,7 @@ const DEVS={ipad:['iPad',4/3],phone:['Phone',19.5/9],tablet:['Android tablet',16
 const BCOLS=['#30d158','#0a84ff','#ff9f0a','#bf5af2','#ff453a','#64d2ff','#ffd60a','#ff375f'];
 function setBand(on){ bandOn=on; document.body.classList.toggle('bd',on); if(on){ perfOn=false; document.body.classList.remove('pf'); }
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',on?a.dataset.tab==='band':perfOn?a.dataset.tab==='perform':a.dataset.tab==='show'));
+  sideBtn();
   if(on){ if(!BSEL&&BAND.screens[0]) BSEL=BAND.screens[0].id; ncall('bandInfo').then(r=>{ BINFO=r; renderBand(); }); renderBand(); } }
 function bandChanged(){ if(window.SLBandHost) SLBandHost.layoutChanged(); }
 function addScreen(name,kind){ snap(); const id='scr'+Date.now().toString(36); const p=window.SLBand?SLBand.preset(kind||'blank'):{land:[],port:[]};
@@ -4272,7 +4318,7 @@ document.querySelectorAll('.tabs a[data-tab]').forEach(a=>a.addEventListener('cl
   if(pf&&LISTEN.on&&!perfOn){ confirmBox('You’re listening on this computer','The show is playing on '+esc(LISTEN.current||'this computer')+', not on its outputs. Perform anyway?','Perform anyway',()=>setPerform(true)); return; } setPerform(pf); }));
 $('zoom').value=zToSlider(PXS); $('zoom').oninput=e=>setZoom(sliderToZ(+e.target.value)); $('zIn').onclick=()=>setZoom(Math.max(PXS+1,Math.round(PXS*1.4))); $('zOut').onclick=()=>setZoom(Math.min(PXS-1,Math.round(PXS/1.4)));
 $('scroller').addEventListener('scroll',()=>{ if(viewRaf) return; viewRaf=requestAnimationFrame(()=>{ viewRaf=0; redrawView(false); }); },{passive:true});
-addEventListener('resize',()=>redrawView(true));
+addEventListener('resize',()=>{ redrawView(true); fitSecBlocks($('pfTl')); fitSecBlocks(document.querySelector('#hero .hsec')); });
 // Grid size + Snap toggle (edit toolbar)
 $('gridSel').onchange=e=>{ GRID=e.target.value; renderFolders(); renderInsp(); };
 $('gridBtn').onclick=()=>{ const r=$('gridBtn').getBoundingClientRect(), s=songs.find(x=>x.id===selId)||songs[0];
@@ -4408,7 +4454,8 @@ const PICON={
   loop:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/></svg>',
   hold:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>',
   lock:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>'};
-function setPerform(on){ perfOn=on; if(on&&bandOn){ bandOn=false; document.body.classList.remove('bd'); } if(!on&&LOCKED) setLock(false); document.body.classList.toggle('pf',on); document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',on?a.dataset.tab==='perform':a.dataset.tab==='show')); if(on) renderPerform(true); }
+function setPerform(on){ perfOn=on; if(on&&bandOn){ bandOn=false; document.body.classList.remove('bd'); } if(!on&&LOCKED) setLock(false); document.body.classList.toggle('pf',on); document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',on?a.dataset.tab==='perform':a.dataset.tab==='show')); if(on) renderPerform(true); sideBtn(); }
+const clickOn=()=>!!($('clickBtn')&&$('clickBtn').classList.contains('on'));
 function perfSong(){ return songs.find(x=>x.id===(playId||selId))||null; }
 function perfParts(s,v){ if(!v||v.custom||isFullVer(s,v)) return s.secPos.map(p=>({secId:p.id,name:p.name,type:p.type,bars:p.bars,sb:p.start,end:(s.secs.find(x=>x.id===p.id)||{}).end||p.end})); return verMap(s,v).map(p=>({secId:p.secId,name:p.name,type:p.extra?'x':p.type,bars:p.bars,sb:p.sb,extra:p.extra,vb:p.vb,end:p.extra?'':(s.secs.find(x=>x.id===p.secId)||{}).end})); }
 // Lock: the page ignores clicks and taps until unlocked (hold the Lock button); keys and footswitches still work.
@@ -4447,7 +4494,7 @@ function perfSetlist(s){ const L=curSetObj(), cl=perfClock();
 function renderPerform(full){ const el=$('perf'); if(!el||!perfOn) return; const s=perfSong();
   if(!s){ el.innerHTML=`<div class="pcol"><div class="card2 pnow"><div class="lb2">Nothing to play</div><h1>No song</h1><p class="meta2">Add songs to this setlist on the Show page.</p></div></div><div class="card2 psl">${perfSetlist({id:''})}</div>`; el.dataset.key=''; return; }
   const st=perfState(s), i=setOrder.indexOf(s.id), n=nextInSet(s), lp=loopSecAt(s), loopingNow=looping(), here=playing&&s.id===playId;
-  const key=[s.id,st.v&&st.v.id,st.ci,jumpQueuedSec,setOrder.join(','),setOrder.map(id=>{ const x=songs.find(q=>q.id===id); return x?entryVerId(x)+(afterOf(x).mode):''; }).join(','),here,loopingNow,!!VAMP,JUMP_WHEN,LOCKED,curSet].join('|');
+  const key=[s.id,st.v&&st.v.id,st.ci,jumpQueuedSec,setOrder.join(','),setOrder.map(id=>{ const x=songs.find(q=>q.id===id); return x?entryVerId(x)+(afterOf(x).mode):''; }).join(','),here,loopingNow,!!VAMP,clickOn(),JUMP_WHEN,LOCKED,curSet].join('|');
   if(full||el.dataset.key!==key){ el.dataset.key=key; const sbt=$('pfSetBtn'); if(sbt) sbt.textContent=curSetObj().name+' ▾';
     const v=st.v, cur=st.cur, nx=st.next, a=afterOf(s), q=jumpQueuedSec!==null?st.parts.find(p=>p.secId===jumpQueuedSec):null, mn=midiNow(s,here?pos:0);
     const then=n?(a.mode==='segue'?'<b style="color:#30d158">↘ Segue</b>':a.mode==='auto'?`<b>⏵ Auto-next ${a.sec} s</b>`:'<b>■ Stop</b>'):'<b>End of set</b>';
@@ -4465,12 +4512,13 @@ function renderPerform(full){ const el=$('perf'); if(!el||!perfOn) return; const
       </div></div>
     <div class="card2 psl" id="pfSl">${perfSetlist(s)}</div>
     <div class="pdock"><button class="tbtn sq" id="pfPrev" title="Previous song  P">${PICON.prev}</button><button class="tbtn play ${here?'stop':''}" id="pfPlay" title="Play / Stop  Space">${here?PICON.stop+'Stop':PICON.play+'Play'}</button><button class="tbtn sq" id="pfNext" title="Next song  N">${PICON.next}</button>
-      <button class="tbtn ${loopingNow?'':'dim'}" id="pfExit" title="Leave the loop at the end of this pass  L">Exit loop</button><button class="tbtn ${VAMP?'on':''}" id="pfVamp" title="Loop the section playing until Vamp again">Vamp</button><span class="sp"></span>
+      <button class="tbtn ${loopingNow?'':'dim'}" id="pfExit" ${loopingNow?'':'aria-disabled="true"'} title="Leave the loop at the end of this pass  L">Exit loop</button><button class="tbtn ${VAMP?'on':''}" id="pfVamp" title="Loop the section playing until Vamp again">Vamp</button><button class="tbtn ${clickOn()?'on':''}" id="pfClick" aria-pressed="${clickOn()}" title="Click on / off (every song)  K">Click</button><span class="sp"></span>
       <div class="jt"><span class="lb2">Jump timing</span><div class="segbig" id="pfWhen">${[['bar','Next bar'],['section','Section end'],['beat','Now']].map(([k,l])=>`<button data-v="${k}" class="${JUMP_WHEN===k?'on':''}">${l}</button>`).join('')}</div></div></div>`;
+    fitSecBlocks($('pfTl'));
     el.querySelectorAll('#pfTl button[data-sec]').forEach(b=>{ if(b.dataset.sec!=='') b.onclick=()=>queueJumpTo(+b.dataset.sec); });
     if($('pfCancel')) $('pfCancel').onclick=()=>cancelQueuedJump();
     $('pfPrev').onclick=()=>stepSong(-1); $('pfNext').onclick=()=>stepSong(1); $('pfPlay').onclick=()=>toggle();
-    $('pfExit').onclick=()=>{ if(!exitLoop()) toast('Not in a loop'); }; $('pfVamp').onclick=()=>vamp();
+    $('pfExit').onclick=()=>{ if(!exitLoop()) toast('Not in a loop'); }; $('pfVamp').onclick=()=>vamp(); $('pfClick').onclick=()=>{ $('clickBtn').click(); renderPerform(true); };
     $('pfWhen').querySelectorAll('button').forEach(b=>b.onclick=()=>{ JUMP_WHEN=b.dataset.v; renderPerform(true); });
     el.querySelectorAll('#pfSl .it').forEach(r=>{ r.onclick=e=>{ if(e.target.closest('button')) return; if(playing){ toast('Stop first to pick another song (or use Next)'); return; } select(r.dataset.id,false); renderPerform(true); };
       r.querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>{ const x=songs.find(q=>q.id===r.dataset.id); if(x){ flipVer(x,+b.dataset.v); renderPerform(true); } }); });
@@ -4494,7 +4542,7 @@ let SET_TAB='audio', setRenderSeq=0, LDEV={list:[],rate:0,busy:false};
 const ncall=(n,a)=>NATIVE&&window.SLE&&SLE.call?SLE.call(n,a):Promise.resolve(null);
 function openSettings(tab){ if(tab) SET_TAB=tab; let bg=$('setSheet');
   if(!bg){ bg=document.createElement('div'); bg.id='setSheet'; bg.className='scrim';
-    bg.innerHTML=`<div class="sheet" role="dialog" aria-label="Settings"><nav class="snav"><h2>Settings</h2>${SET_TABS.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('')}</nav><div class="sbody" id="sbody"></div><button class="ibtn sclose" id="setClose" title="Close  Esc">✕</button></div>`;
+    bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><button class="ibtn sclose" id="setClose" title="Close  Esc" aria-label="Close Settings">✕</button><nav class="snav"><h2>Settings</h2>${SET_TABS.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('')}</nav><div class="sbody" id="sbody"></div></div>`;
     document.body.appendChild(bg); bg.onclick=e=>{ if(e.target===bg) closeSettings(); }; $('setClose').onclick=closeSettings;
     bg.querySelectorAll('.snav button').forEach(b=>b.onclick=()=>{ SET_TAB=b.dataset.k; renderSettings(); }); }
   renderSettings(); }
@@ -4503,6 +4551,8 @@ const settingsOpen=()=>!!$('setSheet');
 const sgrp=rows=>`<div class="grp">${rows.join('')}</div>`;
 const sf=(label,ctl,cls='')=>`<div class="f ${cls}"><span>${label}</span>${ctl}</div>`;
 const kHz=r=>String(Math.round(r/100)/10).replace(/\.0$/,'');
+// audit 001 §5: an empty state says what's missing and what to do, with the buttons that do it
+const emptyBox=(title,text,btns=[])=>`<div class="semp" role="status"><b>${title}</b><p>${text}</p>${btns.length?`<div class="sempb">${btns.map(([id,l,k])=>`<button class="btn ${k||'line'}" id="${id}">${l}</button>`).join('')}</div>`:''}</div>`;
 async function renderSettings(){ const body=$('sbody'); if(!body) return; const my=++setRenderSeq;
   document.querySelectorAll('#setSheet .snav button').forEach(b=>b.classList.toggle('on',b.dataset.k===SET_TAB));
   const html=await settingsHTML(SET_TAB); if(my!==setRenderSeq||!$('sbody')) return; body.innerHTML=html; wireSettings(SET_TAB); }
@@ -4518,30 +4568,36 @@ async function settingsHTML(tab){
     const ldev=[...LDEV.list]; if(L.on&&L.device&&!ldev.some(d=>d.device===L.device)) ldev.unshift({driver:L.driver,device:L.device,rateOk:true});
     const groups=new Map(); songs.forEach(s=>s.tracks.forEach(t=>{ const o=outsOf(s,t); if(o.length) groups.set(o.join('-'),[...o].sort((a,b)=>a-b)); })); const outs=[...groups.values()].sort((a,b)=>a[0]-b[0]);
     const what=L.mode==='output'&&L.output?L.output.join('-'):'all';
-    return `<h3>Audio</h3><p class="d">Set once for this computer. Everything per-song lives on the tracks.</p>
-      ${sgrp([sf('Device',`<select id="stDev">${(drv.devices||[]).map(d=>`<option ${cur&&cur.device===d?'selected':''}>${esc(d)}</option>`).join('')||'<option>No devices</option>'}</select>`),
-        sf('Driver',`<select id="stDrv">${st.drivers.map(d=>`<option value="${esc(d.name)}" ${d===drv?'selected':''}>${esc(d.name.replace(/^Windows Audio/,'WASAPI'))}${d.devices.length?'':' (none)'}</option>`).join('')}</select>`),
-        sf('Sample rate',`<div class="segm" id="stRate">${rates.map(r=>`<button data-v="${r}" class="${cur&&r===cur.rate?'on':''}">${kHz(r)}</button>`).join('')||'<button disabled>–</button>'}</div>`),
-        sf('Buffer',`<div class="segm" id="stBuf">${bufs.map(b=>`<button data-v="${b}" class="${cur&&b===cur.buffer?'on':''}">${b}</button>`).join('')||'<button disabled>–</button>'}</div>`)])}
+    // no interface open: say why and what to do (plug one in, or play on this computer's speakers); no blank or "–" rows
+    const anyDev=st.drivers.some(d=>(d.devices||[]).length), spk=['stSpk','Use this computer’s speakers','pri'], look=['stLook','Look again','line'];
+    const empty=cur?'':L.on?emptyBox('No audio interface found',`The show is playing on this computer’s speakers${L.current?' ('+esc(L.current)+')':''} for now. Plug in your interface for the show outputs.`,[look])
+      :anyDev?emptyBox('No audio interface open','Choose your interface under Device, or use this computer’s speakers to try things out.',[spk,look])
+      :emptyBox('No audio interface found','Plug one in, or use this computer’s speakers to try things out.',[spk,look]);
+    return `<h3>Audio</h3><p class="d">Set once for this computer. Everything per-song lives on the tracks.</p>${empty}
+      ${cur||anyDev?sgrp([sf('Device',`<select id="stDev" aria-label="Device">${cur?'':'<option value="" selected disabled>Choose an interface…</option>'}${(drv.devices||[]).map(d=>`<option ${cur&&cur.device===d?'selected':''}>${esc(d)}</option>`).join('')}</select>`),
+        ...(st.drivers.length?[sf('Driver',`<select id="stDrv" aria-label="Driver">${st.drivers.map(d=>`<option value="${esc(d.name)}" ${d===drv?'selected':''}>${esc(d.name.replace(/^Windows Audio/,'WASAPI'))}${d.devices.length?'':' (no devices)'}</option>`).join('')}</select>`)]:[]),
+        ...(cur?[sf('Sample rate',`<div class="segm" id="stRate">${rates.map(r=>`<button data-v="${r}" class="${r===cur.rate?'on':''}">${kHz(r)}</button>`).join('')}</div>`),
+        sf('Buffer',`<div class="segm" id="stBuf">${bufs.map(b=>`<button data-v="${b}" class="${b===cur.buffer?'on':''}">${b}</button>`).join('')}</div>`)]:[])]):''}
       ${st.error?`<p class="d" style="color:var(--red)">${esc(st.error)}</p>`:''}
-      <div class="stat"><div><b id="stLat">${cur?cur.latencyMs.toFixed(1)+' ms':'–'}</b><small>Output latency</small></div><div><b id="stLoad">${stats.cpu!==undefined?Math.round(stats.cpu)+'%':'–'}</b><small>Audio load</small></div><div><b id="stDrop">${(stats.xruns||0)+(stats.underruns||0)}</b><small>Dropouts since the device opened</small></div></div>
+      ${cur?`<div class="stat"><div><b id="stLat">${cur.latencyMs.toFixed(1)+' ms'}</b><small>Output latency</small></div><div><b id="stLoad">${stats.cpu!==undefined?Math.round(stats.cpu)+'%':'Measuring…'}</b><small>Audio load</small></div><div><b id="stDrop">${(stats.xruns||0)+(stats.underruns||0)}</b><small>Dropouts since the device opened</small></div></div>`:''}
       ${sgrp([sf('Listen on this computer',`<select id="stLdev"><option value="">Off (show outputs)</option>${LDEV.busy?'<option disabled>Looking for this computer’s outputs…</option>':LDEV.list.length?'':'<option value="__scan">Find this computer’s outputs…</option>'}${ldev.map(d=>`<option value="${esc(d.driver+'|'+d.device)}" ${L.on&&L.device===d.device?'selected':''} ${d.rateOk?'':'disabled'}>${esc(d.device)}${d.rateOk?'':' (not at the show’s rate)'}</option>`).join('')}</select>`),
         sf('What you hear',`<select id="stWhat"><option value="all" ${what==='all'?'selected':''}>Everything (folded to stereo)</option>${outs.map(o=>`<option value="${o.join('-')}" ${what===o.join('-')?'selected':''}>${esc(outLabel(o))} only</option>`).join('')}</select>`),
-        sf('Click · Cues · MIDI while listening',`<span style="display:flex;gap:6px">${tog('stLclick',L.click!==false,'Click')}${tog('stLcues',L.cues!==false,'Cues')}${tog('stLmidi',L.midi!==false,'Send MIDI')}</span>`),
+        sf('While listening, also send',`<span class="togs">${[['stLclick',L.click,'Click','The click while you listen on this computer'],['stLcues',L.cues,'Cues','The spoken cues while you listen on this computer'],['stLmidi',L.midi,'MIDI','Send MIDI to your gear while you listen on this computer']].map(([id,v,l,t])=>`<span class="togl"><label for="${id}">${l}</label>${tog(id,v!==false,t)}</span>`).join('')}</span>`),
         sf('If the interface disconnects',`<span class="rval" title="Playback stops at once (faded), the status dot turns red and set.Line says so. Plug it back in and choose it here, or press Play again once it’s back.">Stop and warn</span>`)])}`; }
   if(tab==='out'){ let last=null; try{ last=JSON.parse(localStorage.getItem('setline.lastOuts')||'null'); }catch(e){}
-    const none=!OUTS.device, src=none&&last&&last.names&&last.names.length?last:OUTS, n=none&&src!==OUTS?src.names.length:outCount(), rows=[];
-    if(none) rows.push(`<div class="f" style="display:block"><b>Connect an interface to name its outputs.</b><div class="sub">${src!==OUTS?'These are the names from '+esc(src.device)+', the last one connected.':'No interface has been connected on this computer yet.'}</div></div>`);
+    const none=!OUTS.device, src=none&&last&&last.names&&last.names.length?last:OUTS, n=none?(src!==OUTS?src.names.length:0):outCount(), rows=[];
+    const emptyO=none?emptyBox('No audio interface connected',src!==OUTS?`These are the names from ${esc(src.device)}, the last one connected. Plug it in to rename them.`:'Plug in your interface to name its outputs, or choose it in Audio.',[['stToAudio','Audio settings','line']]):'';
     for(let i=1;i<=n;i++) rows.push(`<div class="f"><span class="mono" style="color:var(--muted);width:60px;flex:none">Out ${i}</span><input class="tx" data-o="${i}" value="${esc(outCustom(i))}" placeholder="${esc(src.names[i-1]||'Out '+i)}" spellcheck="false" ${none?'disabled title="Connect the interface to rename its outputs"':''}><span style="margin-left:auto;color:var(--muted);font-size:12px">${i%2===1&&i<n?'Stereo pair with '+(i+1)+' · '+esc(pairName(i)):''}</span></div>`);
-    return `<h3>Outputs</h3><p class="d">Name your interface outputs once${OUTS.device?` (${esc(OUTS.device)})`:''}. Track headers and menus use these names; another interface keeps its own.</p>${sgrp(rows)}
+    return `<h3>Outputs</h3><p class="d">Name your interface outputs once${OUTS.device?` (${esc(OUTS.device)})`:''}. Track headers and menus use these names; another interface keeps its own.</p>${emptyO}${rows.length?sgrp(rows):''}
       ${sgrp([sf('Print a patch sheet for front of house',`<button class="sel2" id="stPdf">Export PDF…</button>`)])}`; }
   if(tab==='midi'){ const outs=((await ncall('getMidiOutputs'))||PORTS.map(n=>({name:n}))).map(o=>o.name), used={};
     songs.forEach(s=>s.tracks.forEach(t=>{ if(isMidiTrack(s,t)){ const p=s.midiCfg[t].port; (used[p]||(used[p]=new Set())).add(t); } }));
     const all=[...new Set([...outs,...Object.keys(used)])], off=(await ncall('midiOffset'))||{ms:0};
     return `<h3>MIDI</h3><p class="d">Any MIDI device works. Each MIDI track picks a port and channel on its header or in the right panel.</p>
-      ${sgrp(all.length?all.map(p=>sf(esc(p)+(outs.includes(p)?'':' <span style="color:var(--amber)">(not connected)</span>'),`<span style="color:var(--muted);font-size:12px">${used[p]?used[p].size+' track'+(used[p].size>1?'s':''):'not used'}</span>`)):[sf('No MIDI outputs found','')])}
+      ${outs.length?'':emptyBox('No MIDI devices found',`Plug in your MIDI interface or a USB device (a modeler, a pedal board); it shows up here a few seconds later.${all.length?' The ports below are the ones your tracks use.':''}`,[['stMlook','Look again','line']])}
+      ${all.length?sgrp(all.map(p=>sf(esc(p)+(outs.includes(p)?'':' <span style="color:var(--amber)">(not connected)</span>'),`<span style="color:var(--muted);font-size:12px">${used[p]?used[p].size+' track'+(used[p].size>1?'s':''):'not used'}</span>`))):''}
       <h3 style="margin-top:6px">MIDI clock</h3><p class="d">24 ppqn on every MIDI output, following each song’s tempo map; while stopped it keeps running at the next song’s tempo. Start/Stop/Continue + Song Position is off by default (some loopers and drum machines start by themselves).</p>
-      ${sgrp(((await ncall('midiPorts'))||[]).map(p=>sf(esc(p.name)+(p.connected?'':' <span style="color:var(--amber)">(not connected)</span>'),`<span class="clkrow"><span class="faint" style="font-size:11px">Clock</span>${tog('clk_'+btoa(unescape(encodeURIComponent(p.name))).replace(/=/g,''),p.clock)}<span class="faint" style="font-size:11px;margin-left:8px">Start/Stop + SPP</span>${tog('trn_'+btoa(unescape(encodeURIComponent(p.name))).replace(/=/g,''),p.transport)}</span>`)).concat(NATIVE?[]:[sf('MIDI outputs appear here in the app','')]))}
+      ${(ports=>ports.length?sgrp(ports.map(p=>{ const k=btoa(unescape(encodeURIComponent(p.name))).replace(/=/g,''); return sf(esc(p.name)+(p.connected?'':' <span style="color:var(--amber)">(not connected)</span>'),`<span class="clkrow"><label class="faint" style="font-size:11px" for="clk_${k}">Clock</label>${tog('clk_'+k,p.clock,'MIDI clock to '+esc(p.name))}<label class="faint" style="font-size:11px;margin-left:8px" for="trn_${k}">Start/Stop + SPP</label>${tog('trn_'+k,p.transport,'Start, Stop and Song Position to '+esc(p.name))}</span>`); })):`<p class="d">${NATIVE?'Each MIDI output you connect gets its own Clock switch here.':'MIDI outputs appear here in the app.'}</p>`)((await ncall('midiPorts'))||[])}
       <h3 style="margin-top:6px">Sync MIDI</h3><p class="d"><b>Sync MIDI</b> (in the top bar, on a pedal or on a remote screen) sends every device what the setlist’s first song needs at bar 1: each MIDI track’s preset and scene, any other program change or CC there, and the clock at its tempo with Song Position at bar 1. Hover it to see what each device will get; ⌥-click syncs to the selected song.</p>
       ${sgrp([sf('Send MIDI early by',`<span class="rsl"><input type="number" id="stMidiOff" min="-200" max="200" step="1" value="${+off.ms||0}" style="width:70px"> ms</span>`)])}
       <h3 style="margin-top:6px">Patch name lists</h3><p class="d">Optional. A list names program numbers so MIDI clips read “Prog 12 · Lead”. Pick one per MIDI track (none: numbers).</p>
@@ -4593,15 +4649,18 @@ function wireSettings(tab){ const q=id=>$(id), re=()=>renderSettings();
   if(tab==='audio'){ const set=async req=>{ $('sbody').style.opacity='.6'; await ncall('setAudioSetup',req); $('sbody').style.opacity=''; re(); };
     if(q('stDrv')) q('stDrv').onchange=e=>set({driver:e.target.value});
     if(q('stDev')) q('stDev').onchange=e=>set({driver:q('stDrv').value,device:e.target.value});
-    q('stRate').querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>set({rate:+b.dataset.v}));
-    q('stBuf').querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>set({buffer:+b.dataset.v}));
+    if(q('stRate')) q('stRate').querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>set({rate:+b.dataset.v}));
+    if(q('stBuf')) q('stBuf').querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>set({buffer:+b.dataset.v}));
     const L=async req=>{ if(window.SLE) await SLE.listen(req); re(); };
+    if(q('stSpk')) q('stSpk').onclick=()=>{ if(window.SLE) L({on:true}); else toast('In the app this plays the show on this computer'); };
+    if(q('stLook')) q('stLook').onclick=async()=>{ $('sbody').style.opacity='.6'; await ncall('getAudioSetup',{rescan:true}); $('sbody').style.opacity=''; re(); };
     q('stLdev').onchange=e=>{ const v=e.target.value; if(v==='__scan'){ LDEV.busy=true; re(); const rate=LDEV.rate||48000; setTimeout(()=>ncall('listenDevices',{rate}).then(l=>{ LDEV={list:l||[],rate,busy:false}; re(); }).catch(()=>{ LDEV.busy=false; re(); }),50); return; }
       if(!v) L({on:false}); else { const [driver,device]=v.split('|'); L({on:true,driver,device}); } };
     q('stWhat').onchange=e=>{ const v=e.target.value; L(v==='all'?{on:true,mode:'everything'}:{on:true,mode:'output',output:v.split('-').map(Number)}); };
     [['stLclick','click'],['stLcues','cues'],['stLmidi','midi']].forEach(([id,k])=>q(id).onclick=()=>L({[k]:q(id).classList.contains('off')})); }
   if(tab==='out'){ document.querySelectorAll('#sbody input[data-o]').forEach(i=>{ i.onchange=()=>{ setOutName(+i.dataset.o,i.value); refresh(); re(); }; i.onkeydown=e=>{ if(e.key==='Enter') i.blur(); }; });
-    q('stPdf').onclick=()=>exportPatchSheet(); }
+    q('stPdf').onclick=()=>exportPatchSheet(); if(q('stToAudio')) q('stToAudio').onclick=()=>{ SET_TAB='audio'; re(); }; }
+  if(tab==='midi'&&q('stMlook')) q('stMlook').onclick=re;
   if(tab==='midi'){ document.querySelectorAll('#sbody .tog[id^="clk_"],#sbody .tog[id^="trn_"]').forEach(b=>b.onclick=async()=>{ const name=decodeURIComponent(escape(atob(b.id.slice(4)+'=='.slice(0,(4-b.id.slice(4).length%4)%4)))), row=b.closest('.clkrow'), c=row.querySelector('[id^="clk_"]'), tr=row.querySelector('[id^="trn_"]');
       b.classList.toggle('off'); await ncall('setMidiPort',{name,clock:!c.classList.contains('off'),transport:!tr.classList.contains('off')}); });
 
@@ -4674,13 +4733,49 @@ $('expandAll').onclick=()=>{ songs.forEach(s=>open.add(s.id)); renderFolders(); 
 $('collapseAll').onclick=()=>{ open.clear(); renderFolders(); };
 function setPanel(side,show,noSave){ document.body.classList.toggle(side==='L'?'l-closed':'r-closed',!show); $('tgl'+side).classList.toggle('on',show); if(!noSave&&!(side==='R'&&NARROW())) try{ localStorage.setItem('setline.panel'+side,show?'1':'0'); }catch(e){} setTimeout(()=>$('scroller').style.setProperty('--vw',$('scroller').clientWidth+'px'),200); }
 const isOpen=side=>!document.body.classList.contains(side==='L'?'l-closed':'r-closed');
-$('tglL').onclick=()=>setPanel('L',!isOpen('L')); $('tglR').onclick=()=>setPanel('R',!isOpen('R'));
+// the sidebar button (and [) acts on the page showing: Show's setlist, Perform's setlist, Remote's screens
+function sideBtn(){ const b=$('tglL'); if(!b) return; const B=document.body.classList, on=perfOn?!B.contains('pf-nosl'):bandOn?!B.contains('bd-nol'):isOpen('L'); b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on)); b.title=(bandOn?'Screens and widgets':'Setlist')+'  ['; if(window.SL12&&SL12.fitTop) requestAnimationFrame(SL12.fitTop); }
+function sideToggle(){ const B=document.body.classList; if(perfOn) B.toggle('pf-nosl'); else if(bandOn) B.toggle('bd-nol'); else setPanel('L',!isOpen('L')); sideBtn(); }
+$('tglL').onclick=sideToggle; $('tglR').onclick=()=>setPanel('R',!isOpen('R'));
 $('closeL').onclick=()=>setPanel('L',false); $('closeR').onclick=()=>setPanel('R',false);
 try{ if(localStorage.getItem('setline.panelL')==='0') setPanel('L',false); if(localStorage.getItem('setline.panelR')==='0'||NARROW()) setPanel('R',false,true); }catch(e){}
 // the drawer follows the window: narrow -> closed (a drawer); wide again -> as it was saved
 // 8a: a cue whose label is shortened shows its full text on hover
 document.addEventListener('mousemove',e=>{ const c=e.target; if(!c||c.tagName!=='CANVAS'||!c._cues) return; const X=lx(c,e), h=c._cues.find(b=>X>=b.x0&&X<=b.x1); const t=h?h.t:''; if(c.title!==t) c.title=t; },{passive:true});
 let wasNarrow=NARROW(); addEventListener('resize',()=>{ applyCompact(); const n=NARROW(); if(n===wasNarrow) return; wasNarrow=n; if(n) setPanel('R',false,true); else setPanel('R',localStorage.getItem('setline.panelR')!=='0',true); });
+// ---- audit 001 §3: the keyboard. KBD: the keyboard is driving (Tab, arrows), until the next pointer press.
+let KBD=false, kbRowsQ=0;
+addEventListener('keydown',e=>{ if(e.key==='Tab'||/^Arrow/.test(e.key)) KBD=true; },true);
+addEventListener('pointerdown',()=>{ KBD=false; },true);
+// Rows that hold their own buttons can't be buttons: they get a tab stop and a role; Enter / Space press them.
+const KROWS='#songs > .tr, .vr, .row.trk > .lh, .perf .psl .it, .tico.ck12';
+function kbRows(){ document.querySelectorAll(KROWS).forEach(r=>{ if(r.tagName==='BUTTON') return; if(!r.hasAttribute('tabindex')) r.tabIndex=0; if(!r.hasAttribute('role')) r.setAttribute('role','button'); }); }
+new MutationObserver(()=>{ if(!kbRowsQ) kbRowsQ=requestAnimationFrame(()=>{ kbRowsQ=0; kbRows(); }); }).observe(document.body,{childList:true,subtree:true});
+// Tab stays inside an open dialog or sheet (the newest), going round from its last control to its first
+addEventListener('keydown',e=>{ if(e.key!=='Tab'||e.metaKey||e.ctrlKey) return;
+  const shown=x=>x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden';
+  const dl=[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].filter(shown), d=dl[dl.length-1]; if(!d) return;
+  const f=[...d.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[tabindex]')].filter(x=>!x.disabled&&x.tabIndex>=0&&shown(x)); if(!f.length) return;
+  const i=f.indexOf(document.activeElement);
+  if(i<0){ e.preventDefault(); (e.shiftKey?f[f.length-1]:f[0]).focus(); }
+  else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } else if(e.shiftKey&&i===0){ e.preventDefault(); f[f.length-1].focus(); } },true);
+// Escape closes Settings (when it's the newest dialog and no menu or text field inside it wants Escape first)
+addEventListener('keydown',e=>{ if(e.key!=='Escape'||!settingsOpen()) return; const dl=[...document.querySelectorAll('[role=dialog],[role=alertdialog]')].filter(x=>x.getClientRects().length); if(dl[dl.length-1]!==document.querySelector('#setSheet .sheet')||document.querySelector('.xm')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); closeSettings(); const g=$('gearBtn'); if(KBD&&g) g.focus(); });
+// what the keyboard focuses comes into view (a section or clip past the edge of the timeline)
+addEventListener('focusin',e=>{ if(!KBD) return; const t=e.target, sc=t.closest&&t.closest('.scroller'); if(!sc) return; const r=t.getBoundingClientRect(), v=sc.getBoundingClientRect(), hw=(sc.querySelector('.lh')||{}).offsetWidth||0;
+  if(r.right>v.right-12) sc.scrollLeft+=r.right-v.right+40; else if(r.left<v.left+hw&&!t.closest('.lh')) sc.scrollLeft-=v.left+hw-r.left+40;
+  if(r.bottom>v.bottom) sc.scrollTop+=r.bottom-v.bottom+20; else if(r.top<v.top) sc.scrollTop-=v.top-r.top+20; });
+// a switch says whether it's on (its look is the "off" class)
+new MutationObserver(ms=>ms.forEach(m=>{ const t=m.target; if(!t.classList) return; if(t.classList.contains('tog')) t.setAttribute('aria-checked',String(!t.classList.contains('off'))); else if(t.getAttribute('role')==='tab') t.setAttribute('aria-selected',String(t.classList.contains('on'))); })).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+// Enter / Space on a control the keyboard focused press that control, not the page's Play / Go to start.
+// After a click, Space still plays and stops (DAW convention: the last clicked button doesn't keep Space).
+addEventListener('keydown',e=>{ if((e.key!=='Enter'&&e.key!==' ')||e.metaKey||e.ctrlKey||e.altKey||!KBD) return;
+  const a=document.activeElement; if(!a||a===document.body||/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)||a.isContentEditable) return;
+  if(a.matches('button,summary')||(a.matches('a[href]')&&e.key==='Enter')){ e.stopImmediatePropagation(); return; } // the browser presses it
+  if(a.matches('a[href]')){ e.preventDefault(); e.stopImmediatePropagation(); a.click(); return; } // Space on a link (a page tab)
+  if(a.matches(KROWS+',[role=button],[role=switch],[role=tab],.song,.card9,.r9h,.set13h')){ e.preventDefault(); e.stopImmediatePropagation(); if(a.onkeydown&&e.key==='Enter') a.onkeydown(e); else a.click(); }
+},true);
 document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if(e.metaKey||e.ctrlKey){ const k=e.key.toLowerCase(); if(k===','){ e.preventDefault(); openSettings(); return; } if(k==='s'||k==='o'){ e.preventDefault(); toast('Nothing to save: the library saves every change by itself'); return; } if(k==='n'){ e.preventDefault(); setlistCmd('new'); return; } if(k==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); return; } if(k==='y'){ e.preventDefault(); redo(); return; }
     if(k==='a'&&selId&&!ed.song){ e.preventDefault(); const s=songs.find(x=>x.id===selId); if(s) selectAllIn(s); return; }
@@ -4697,7 +4792,7 @@ document.addEventListener('keydown',e=>{ if(/INPUT|SELECT|TEXTAREA/.test(documen
   if(ckEd&&e.key==='Escape'){ ckEd=null; renderCkEd(); return; }
   if(e.code==='Space'){ e.preventDefault(); toggle(); }
   if(e.key==='Enter'&&!ed.song){ $('rtz').click(); }
-  if(!e.metaKey&&!e.ctrlKey&&!e.altKey){ const k=e.key.toLowerCase(); if(k==='c') setLoop(!loopOn); if(k==='k') $('clickBtn').click(); if(e.key==='='||e.key==='+') $('zIn').click(); if(e.key==='-') $('zOut').click(); } if(e.key==='[') setPanel('L',!isOpen('L')); if(e.key===']') setPanel('R',!isOpen('R'));
+  if(!e.metaKey&&!e.ctrlKey&&!e.altKey){ const k=e.key.toLowerCase(); if(k==='c') setLoop(!loopOn); if(k==='k') $('clickBtn').click(); if(e.key==='='||e.key==='+') $('zIn').click(); if(e.key==='-') $('zOut').click(); } if(e.key==='[') sideToggle(); if(e.key===']') setPanel('R',!isOpen('R'));
   if(tsel && !$('tpop')?.contains(document.activeElement)){ const t=tpopTarget(); if(t){ const {s,e:ev}=t, first=s.tmap.indexOf(ev)===0;
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); const st=e.shiftKey?10:e.altKey?.1:1; ev.bpm=Math.round(Math.max(20,Math.min(300,(ev.bpm||120)+(e.key==='ArrowUp'?st:-st)))*10)/10; buildBars(s); tempoRefresh(); setTimeout(()=>openTpop(),20); return; }
     if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!first){ e.preventDefault(); const n=ev.bar+(e.key==='ArrowRight'?1:-1); if(n>1&&n<=s.total&&!s.tmap.some(o=>o!==ev&&o.bar===n)){ ev.bar=n; buildBars(s); tsel={song:s.id,i:s.tmap.indexOf(ev)}; tempoRefresh(); setTimeout(()=>openTpop(),20); } return; }

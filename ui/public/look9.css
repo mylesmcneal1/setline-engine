@@ -11,7 +11,7 @@ body.zoomed9 .main,body.zoomed9 .perf,body.zoomed9 .bandv{zoom:var(--zoom)}
 body.th-black{--bg:#000;--s1:#050505;--s2:#0e0e0f;--s3:#161617;--hair:rgba(255,255,255,.07);background:#000}
 body.th-black .top{background:#000!important} body.th-black .side,body.th-black .insp,body.th-black .etool{background:#030303!important}
 body.th-black .card9,body.th-black .row9{background:#0c0c0d}
-body.th-dim{--bg:#24272d;--s1:#2b2f36;--s2:#353a42;--s3:#3f454e;--text:#f1f3f6;--muted:rgba(240,242,246,.68);--faint:rgba(240,242,246,.4);background:#24272d}
+body.th-dim{--bg:#24272d;--s1:#2b2f36;--s2:#353a42;--s3:#3f454e;--text:#f1f3f6;--muted:rgba(240,242,246,.68);--faint:rgba(240,242,246,.64);background:#24272d}
 body.th-dim .top{background:#2b2f36!important} body.th-dim .side,body.th-dim .insp,body.th-dim .etool{background:#292d33!important}
 body.th-dim .card9,body.th-dim .row9{background:#30343b} body.th-dim .scroller{background:#24272d}
 body.th-stage{--text:#fff;--muted:rgba(255,255,255,.86);--faint:rgba(255,255,255,.62);--hair:rgba(255,255,255,.22)}
@@ -41,7 +41,7 @@ body.th-stage .lcd .cap,body.th-stage .faint,body.th-stage .c9m,body.th-stage .r
 .lcd .lsong{flex:0 1 230px!important;min-width:80px!important}
 .lcd .lsn{font-family:var(--title);font-weight:var(--title-w);overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .lcd .lsn .lsec{font-family:var(--ui);font-style:normal;font-weight:600;font-size:12.5px;margin-left:4px}
-.lcd .cap{display:flex;align-items:center;gap:6px;font:600 9.5px/11px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:rgba(235,235,245,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .cap{display:flex;align-items:center;gap:6px;font:600 11px/12px var(--ui);letter-spacing:.09em;text-transform:uppercase;color:rgba(235,235,245,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lcd .lsong .cap{display:block}
 .lcd #lcdTime{font:500 10px var(--nums);letter-spacing:.02em;text-transform:none;color:rgba(235,235,245,.5)}
 .lcd .beats{display:inline-flex;gap:3px} .lcd .beats i{width:6px;height:6px;border-radius:2px;background:rgba(255,255,255,.14)}
@@ -54,7 +54,7 @@ body.tl-hero .lcd .lbpm .cap,body.tl-hero .lcd .lsig .cap{display:none} body.tl-
 /* One line: one baseline, units small; no captions under the numbers */
 body.tl-line .lcd{height:40px;padding-bottom:6px!important} body.tl-line .lcd .lc{flex-direction:row;align-items:baseline;gap:5px}
 body.tl-line .lcd .lpos .cap,body.tl-line .lcd .lsig .cap,body.tl-line .lcd .lsong .cap{display:none}
-body.tl-line .lcd .lbpm .cap{font-size:9px;letter-spacing:.06em} body.tl-line .lcd .lpos{width:auto} body.tl-line .lcd .lbpm{width:auto}
+body.tl-line .lcd .lbpm .cap{font-size:11px;letter-spacing:.06em} body.tl-line .lcd .lpos{width:auto} body.tl-line .lcd .lbpm{width:auto}
 /* Hardware: lit keys and an amber display */
 body.tp-hardware .transport{border-radius:10px!important;gap:5px!important;padding:5px!important;background:#151619!important}
 body.tp-hardware .transport .tb{border-radius:7px;width:36px;height:32px;background:linear-gradient(180deg,#2c2f35,#1d1f24);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 0 #08090b}

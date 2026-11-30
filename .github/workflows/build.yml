@@ -97,6 +97,13 @@ jobs:
         shell: bash
         run: PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" node tests/ui-remote.mjs --require --shots ui-layout-shots
 
+      # antislop audit 001 §3: the keyboard pass with real key presses: Tab reaches every control in screen order with a
+      # visible focus ring (Show, song editor, Perform, Remote, Settings), Enter / Space press it, Escape closes dialogs
+      - name: Keyboard pass in WebKit
+        if: matrix.name == 'macos'
+        shell: bash
+        run: PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" node tests/ui-keys.mjs --require
+
       - name: Upload UI layout screenshots
         if: always()
         uses: actions/upload-artifact@v7

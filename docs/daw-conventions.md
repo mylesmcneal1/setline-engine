@@ -109,7 +109,7 @@
 ## Deliberate differences from Ableton (with reasons)
 - **No session view, clip launching, devices or effects.** set.Line is for playing arrangements live.
 - **No recording or arming.** set.Line plays back; it doesn't record audio.
-- **There are no transport buttons in Show's top bar** (Phase 12). Space plays and stops there, and Perform has the big buttons, because Show is for building and Perform for the gig.
+- **There are no transport buttons in the top bar** (Phase 12 on Show; on Perform and Remote too since antislop audit 001 §9: one top bar on every page, so nothing moves under the hand between pages). Space plays and stops, and Perform has the big buttons (Play / Stop, previous / next, Vamp, Click, jump timing) at the bottom.
 - **Satellites (band screens) never control levels.** They're for following the show, not mixing it.
 - **The click is a two-lane MIDI clip** (Accent / Click), not Ableton's metronome setting, so it can be edited per song.
 
@@ -139,5 +139,13 @@
   keys already move tracks and setlist rows; with ⇧⌘ they reach the app's menu and clash with nothing.
 - **Hold to stop** (Phase 16, a Play / Stop style on remotes): a tap does nothing, a 0.8 s hold stops. On a stage a
   stray tap on a phone must not stop the show; the button fills up while it's held so it's clear what's happening.
+
+- **Buttons keep the arrow cursor** (antislop audit 001, the owner's decision). This is an intentional override of the
+  antislop rule that every clickable control shows a pointer (hand) cursor. Mac and Windows desktop apps (Logic,
+  Ableton, Finder, Explorer) show the arrow on buttons; the hand is a web-page convention. Cursors still change where
+  the action differs from a click: grab on things that drag, resize on edges, text in fields (§13).
+- **After a mouse click, Space still plays and stops** (antislop audit 001 §3). When a control was reached with the
+  keyboard (Tab), Enter and Space press it, as everywhere; when the last thing you did was click a button, Space stays
+  the transport, as in a DAW, so a clicked button never steals Space on stage.
 
 (Add to this list, with a reason, whenever set.Line deliberately departs from a convention.)

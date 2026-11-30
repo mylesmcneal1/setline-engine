@@ -34,7 +34,10 @@
     const b=document.createElement('button'); b.type='button'; b.className='xs '+sel.className; b.title=sel.title||''; b.innerHTML='<span></span>';
     if(sel.getAttribute('style')) b.setAttribute('style',sel.getAttribute('style'));
     if(sel.id) b.dataset.for=sel.id;
-    const sync=()=>{ b.firstChild.textContent=label(sel); b.disabled=sel.disabled; };
+    // audit 001 §3: the chip says what it chooses (its select's aria-label, label or title) and what's chosen
+    const what=()=>sel.getAttribute('aria-label')||(sel.id&&document.querySelector(`label[for="${sel.id}"]`)||{}).textContent||sel.title||'';
+    b.setAttribute('aria-haspopup','listbox');
+    const sync=()=>{ b.firstChild.textContent=label(sel); b.disabled=sel.disabled; const w=what().trim(); if(w) b.setAttribute('aria-label',w+': '+label(sel)); };
     sync(); sel.classList.add('xs-h'); sel.tabIndex=-1; sel.after(b);
     sel.addEventListener('change',sync);
     const desc=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');

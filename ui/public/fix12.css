@@ -1,16 +1,16 @@
 /* set.Line 12: feel like a real DAW (fix12.js) */
 
-/* 6. Show's top bar: no transport buttons, no LCD; concept 4A instead (Perform and Band keep the old header) */
-body:not(.pf):not(.bd) .top .transport, body:not(.pf):not(.bd) .top .lcd { display: none !important; }
-body.pf #tb12, body.bd #tb12 { display: none !important; }
+/* 6. the top bar: no transport buttons, no LCD; concept 4A instead. The same bar on Show, Perform and Remote
+   (audit 001 §9: controls that move between pages cost muscle memory; Perform keeps its own big buttons below) */
+.top .transport, .top .lcd { display: none !important; }
 .tb12 { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 18px; height: 44px; margin: 0 12px; padding: 0 14px 0 0; border-radius: 10px;
   background: #15171b; border: 1px solid rgba(255, 255, 255, .06); position: relative; overflow: hidden; --sc: #8a8f98; --nc: #8a8f98; }
 .tb12::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 46%; background: linear-gradient(90deg, var(--sc), transparent); opacity: .2; pointer-events: none; }
 .tb12::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--sc); }
-.tbp12 { position: relative; flex: 0 1 300px; min-width: 110px; padding-left: 16px; display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
+.tbp12 { position: relative; flex: 0 1 auto; max-width: 45%; min-width: 110px; /* audit 001 §11: the song name takes the room it needs before it truncates */ padding-left: 16px; display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
 .tbk12 { font: 700 10px var(--ui, Inter, sans-serif); letter-spacing: .12em; color: var(--sc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tbs12 { font: 700 17px var(--title, Inter, sans-serif); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.tbg12 { position: relative; flex: 1 1 260px; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+.tbg12 { position: relative; flex: 1 3 260px; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
 .tbgh12 { display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px; white-space: nowrap; }
 .tbc12 { color: var(--sc); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .tbn12 { color: #c9ccd3; overflow: hidden; text-overflow: ellipsis; }
@@ -24,13 +24,14 @@ body.pf #tb12, body.bd #tb12 { display: none !important; }
 .tbt12 i.on { background: var(--sc); opacity: .8; }
 .tbpos12 { position: relative; flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
 .tbbb12 { font: 700 19px var(--nums, ui-monospace, monospace); font-variant-numeric: tabular-nums; color: #fff; }
-.tbcap12 { font: 600 9.5px var(--ui, Inter, sans-serif); letter-spacing: .08em; color: #8b90a0; white-space: nowrap; margin-top: 2px; }
+.tbcap12 { font: 600 11px var(--ui, Inter, sans-serif); letter-spacing: .08em; color: #8b90a0; white-space: nowrap; margin-top: 2px; }
 .tbst12 { position: relative; flex: none; display: flex; align-items: center; gap: 6px; font: 700 10.5px var(--ui, Inter, sans-serif); letter-spacing: .1em; color: #8b90a0; }
 .tbst12 i { width: 8px; height: 8px; border-radius: 2px; background: #6b7080; }
 .tb12.playing .tbst12 { color: #30d158; }
 .tb12.playing .tbst12 i { border-radius: 50%; background: #30d158; box-shadow: 0 0 6px rgba(48, 209, 88, .6); }
 .tb12.n1 .tbcap12 { display: none; }
 .tb12.n2 .tbn12 { display: none; }
+.tb12.n3 .tbst12 { font-size: 0; gap: 0; } /* a small window: the playing / stopped dot or square stays, its word goes (title says it) */
 .tb12.brk .tbg12 .tbt12 { display: none; }
 #statusChip { display: inline-flex; align-items: center; gap: 6px; }
 #om12 { flex: none; width: 7px; height: 14px; }
